@@ -190,7 +190,7 @@
       gap: 8px;
     }
 
-    input[type="date"], input[type="text"], input[type="number"], select, textarea {
+    input[type="date"], input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 9px 11px;
@@ -502,7 +502,7 @@
         <div class="brand-badge">90%</div>
         <div>
           <h1 class="brand-title">Nutri90 Tracker</h1>
-          <p class="brand-sub">30yo Male Benchmark • Local Browser Storage (10% Deficit)</p>
+          <p class="brand-sub" id="headerSub">30yo Male Benchmark • Local Cache + Cloud Sync (10% Deficit)</p>
         </div>
       </div>
       <nav class="nav-group" aria-label="Main sections">
@@ -515,6 +515,26 @@
   </header>
 
   <main class="container">
+    <!-- ACCOUNT & CLOUD SYNC CARD -->
+    <div class="card" id="authCard">
+      <div class="controls-row">
+        <div>
+          <h2 class="card-title" style="margin:0;">Account &amp; Cloud Sync</h2>
+          <p class="muted" id="authStatusText" style="margin:2px 0 0;">Signed out — using local browser storage only. Sign in or create an account to sync private history.</p>
+        </div>
+        <div class="action-bar" id="signedOutControls">
+          <input type="email" id="authEmailInput" placeholder="Email address" autocomplete="email" style="max-width:215px;" />
+          <input type="password" id="authPasswordInput" placeholder="Password (6+ chars)" autocomplete="current-password" style="max-width:190px;" />
+          <button type="button" class="primary" id="signInBtn">Sign In</button>
+          <button type="button" id="signUpBtn">Create Account</button>
+        </div>
+        <div class="action-bar" id="signedInControls" style="display:none;">
+          <button type="button" id="syncNowBtn">Sync Now</button>
+          <button type="button" class="danger" id="signOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+
     <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
     <!-- DAILY PLANNER VIEW -->
@@ -663,7 +683,7 @@
       <div class="card">
         <h2 class="card-title">Backup, Restore &amp; CSV Export</h2>
         <p class="muted">
-          Your daily entries are stored locally in this browser via <code>localStorage</code>. Download a JSON backup regularly to keep a durable copy, restore from a backup file anytime, or export CSV for spreadsheets.
+          Entries are cached locally in this browser via <code>localStorage</code> and synced to your signed-in Firebase account under <code>users/&lt;uid&gt;/trackerState</code>. Download a JSON backup regularly, restore from a backup file anytime, or export CSV for spreadsheets.
         </p>
         <div class="action-bar" style="margin-top:12px;">
           <button type="button" class="primary" id="exportJsonBtn">Download JSON Backup</button>
@@ -707,9 +727,23 @@
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <script>
     (function () {
       const STORAGE_KEY = "nutri90_tracker_v2_data";
+
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyB_ySNR8U3EMFaqQDcGuw0REXt9kdwcoFM",
+        authDomain: "nutrition-tracker-arc.firebaseapp.com",
+        databaseURL: "https://nutrition-tracker-arc-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "nutrition-tracker-arc",
+        storageBucket: "nutrition-tracker-arc.firebasestorage.app",
+        messagingSenderId: "604405485651",
+        appId: "1:604405485651:web:c446c48536cddeb77876a6"
+      };
 
       // 90% RDA benchmarks (30yo male baseline: 100% = 2300 kcal, 60g protein, 280g carbs, 32g fiber, 60g fat, 1800mg sodium)
       const TARGETS_90 = {
@@ -912,6 +946,22 @@
         };
       }
 
+      function sanitizeDays(rawDays) {
+        const cleanDays = {};
+        if (!rawDays || typeof rawDays !== "object") return cleanDays;
+        Object.keys(rawDays).forEach((dateKey) => {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+          const src = rawDays[dateKey] || {};
+          cleanDays[dateKey] = {
+            breakfast: Array.isArray(src.breakfast) ? src.breakfast : [],
+            lunch: Array.isArray(src.lunch) ? src.lunch : [],
+            snack: Array.isArray(src.snack) ? src.snack : [],
+            dinner: Array.isArray(src.dinner) ? src.dinner : []
+          };
+        });
+        return cleanDays;
+      }
+
       function loadState() {
         const today = formatTodayISO();
         try {
@@ -920,8 +970,8 @@
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === "object" && parsed.days) {
               return {
-                selectedDate: today,
-                days: parsed.days
+                selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(parsed.selectedDate || "") ? parsed.selectedDate : today,
+                days: sanitizeDays(parsed.days)
               };
             }
           }
@@ -936,12 +986,30 @@
 
       let state = loadState();
       let pendingParsedItems = [];
+      let db = null;
+      let auth = null;
+      let currentUser = null;
+      let cloudUnsubscribe = null;
+      let isApplyingRemoteUpdate = false;
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (err) {
           showStatus("Could not save to browser localStorage. Use Backup to export your data.");
+        }
+
+        if (db && currentUser && !isApplyingRemoteUpdate) {
+          const cleanDays = sanitizeDays(state.days);
+          db.ref(`users/${currentUser.uid}/trackerState`)
+            .set({
+              selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(state.selectedDate || "") ? state.selectedDate : formatTodayISO(),
+              days: cleanDays,
+              updatedAt: Date.now()
+            })
+            .catch(() => {
+              showStatus("Saved locally; cloud sync will retry when online.");
+            });
         }
       }
 
@@ -960,6 +1028,108 @@
           state.days[dateStr] = createEmptyDay();
         }
         return state.days[dateStr];
+      }
+
+      function initFirebaseSync() {
+        const hasConfig = window.firebase &&
+          FIREBASE_CONFIG.apiKey &&
+          FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
+
+        const statusEl = document.getElementById("authStatusText");
+        if (!hasConfig) {
+          if (statusEl) {
+            statusEl.textContent = "Complete FIREBASE_CONFIG to enable cloud sync.";
+          }
+          return;
+        }
+
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        auth = firebase.auth();
+        db = firebase.database();
+
+        auth.onAuthStateChanged(async (user) => {
+          if (cloudUnsubscribe) {
+            cloudUnsubscribe();
+            cloudUnsubscribe = null;
+          }
+
+          const signedOutEl = document.getElementById("signedOutControls");
+          const signedInEl = document.getElementById("signedInControls");
+          const headerSubEl = document.getElementById("headerSub");
+
+          if (!user) {
+            currentUser = null;
+            state = { selectedDate: formatTodayISO(), days: {} };
+            localStorage.removeItem(STORAGE_KEY);
+            signedOutEl.style.display = "flex";
+            signedInEl.style.display = "none";
+            statusEl.textContent = "Signed out — using local browser storage only. Sign in or create an account to sync private history.";
+            if (headerSubEl) headerSubEl.textContent = "30yo Male Benchmark • Local Mode (10% Deficit)";
+            renderDailyView();
+            return;
+          }
+
+          currentUser = user;
+          signedOutEl.style.display = "none";
+          signedInEl.style.display = "flex";
+          statusEl.textContent = `Signed in as ${user.email} — private cloud sync active`;
+          if (headerSubEl) headerSubEl.textContent = `30yo Male Benchmark • Synced (${user.email})`;
+
+          const userRef = db.ref(`users/${user.uid}/trackerState`);
+
+          try {
+            const snap = await userRef.get();
+            isApplyingRemoteUpdate = true;
+            if (snap.exists() && snap.val() && typeof snap.val().days === "object") {
+              const cloudVal = snap.val();
+              const cloudDays = sanitizeDays(cloudVal.days);
+              state = {
+                selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(cloudVal.selectedDate || "")
+                  ? cloudVal.selectedDate
+                  : formatTodayISO(),
+                days: { ...cloudDays, ...sanitizeDays(state.days) }
+              };
+            } else {
+              state = {
+                selectedDate: formatTodayISO(),
+                days: sanitizeDays(state.days)
+              };
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            await userRef.set({
+              selectedDate: state.selectedDate,
+              days: state.days,
+              updatedAt: Date.now()
+            });
+            isApplyingRemoteUpdate = false;
+            renderDailyView();
+          } catch (err) {
+            isApplyingRemoteUpdate = false;
+            showStatus("Signed in, but could not load cloud history yet. Check connection or rules.");
+          }
+
+          const onValueCb = (snapshot) => {
+            if (!snapshot.exists() || !currentUser) return;
+            const remote = snapshot.val();
+            if (remote && typeof remote.days === "object") {
+              isApplyingRemoteUpdate = true;
+              state = {
+                selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(remote.selectedDate || "")
+                  ? remote.selectedDate
+                  : state.selectedDate,
+                days: sanitizeDays(remote.days)
+              };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              renderDailyView();
+              isApplyingRemoteUpdate = false;
+            }
+          };
+
+          userRef.on("value", onValueCb);
+          cloudUnsubscribe = () => userRef.off("value", onValueCb);
+        });
       }
 
       function calcEntryNutrition(entry) {
@@ -1020,7 +1190,6 @@
           ? overrideMeal
           : (detectMealFromPhrase(rawText) || "breakfast");
 
-        // Sort alias matches longest first so "herbalife 60g stack" and "whole wheat roti" match accurately
         const aliasPairs = [];
         Object.keys(FOODS).forEach((foodKey) => {
           FOODS[foodKey].aliases.forEach((alias) => {
@@ -1049,7 +1218,6 @@
           const food = FOODS[matchedKey];
           let qty = food.defaultQty;
 
-          // Special rule: Herbalife 60g stack defaults to 60g for breakfast review
           if (matchedKey === "herbalife_60g_stack") {
             const gramMatch = lowerChunk.match(/(\d+(?:\.\d+)?)\s*g\b/);
             qty = gramMatch ? Number(gramMatch[1]) : 60;
@@ -1419,6 +1587,51 @@
         });
       });
 
+      // Auth controls
+      document.getElementById("signUpBtn").addEventListener("click", async () => {
+        if (!auth) return showStatus("Firebase is not initialized yet.");
+        const email = document.getElementById("authEmailInput").value.trim();
+        const pass = document.getElementById("authPasswordInput").value;
+        if (!email || pass.length < 6) {
+          return showStatus("Enter a valid email and a password of at least 6 characters.");
+        }
+        try {
+          await auth.createUserWithEmailAndPassword(email, pass);
+          document.getElementById("authPasswordInput").value = "";
+          showStatus("Account created and signed in.");
+        } catch (err) {
+          showStatus(err.message || "Could not create account.");
+        }
+      });
+
+      document.getElementById("signInBtn").addEventListener("click", async () => {
+        if (!auth) return showStatus("Firebase is not initialized yet.");
+        const email = document.getElementById("authEmailInput").value.trim();
+        const pass = document.getElementById("authPasswordInput").value;
+        if (!email || !pass) {
+          return showStatus("Enter both email and password to sign in.");
+        }
+        try {
+          await auth.signInWithEmailAndPassword(email, pass);
+          document.getElementById("authPasswordInput").value = "";
+          showStatus("Signed in and synced your history.");
+        } catch (err) {
+          showStatus(err.message || "Sign in failed.");
+        }
+      });
+
+      document.getElementById("signOutBtn").addEventListener("click", async () => {
+        if (!auth) return;
+        await auth.signOut();
+        showStatus("Signed out.");
+      });
+
+      document.getElementById("syncNowBtn").addEventListener("click", () => {
+        if (!db || !currentUser) return showStatus("Sign in first to sync to cloud.");
+        saveState();
+        showStatus("Synced current entries to your private cloud space.");
+      });
+
       // Date controls
       document.getElementById("datePicker").addEventListener("change", (e) => {
         if (e.target.value) {
@@ -1572,7 +1785,7 @@
             }
             state = {
               selectedDate: parsed.selectedDate || formatTodayISO(),
-              days: parsed.days
+              days: sanitizeDays(parsed.days)
             };
             saveState();
             renderDailyView();
@@ -1620,6 +1833,7 @@
       });
 
       renderDailyView();
+      initFirebaseSync();
 
       const toggleMicrosBtn = document.getElementById("toggleMicrosBtn");
       if (toggleMicrosBtn) {
