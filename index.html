@@ -595,6 +595,18 @@
         <div class="grid-3" id="macroCardsGrid"></div>
       </div>
 
+      <!-- EXPANDABLE VITAMINS & MINERALS -->
+      <div class="card">
+        <button type="button" id="toggleMicrosBtn" aria-expanded="false" aria-controls="microsPanel" style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+          <span>Vitamins &amp; Minerals (90% RDA Benchmark)</span>
+          <span id="microsToggleIcon">+ Expand</span>
+        </button>
+        <div id="microsPanel" style="display:none; margin-top:12px;">
+          <p class="muted" style="margin-top:0;">Daily totals from logged foods compared against your 90% RDA benchmark.</p>
+          <div class="grid-3" id="microCardsGrid"></div>
+        </div>
+      </div>
+
       <!-- MEAL SLOTS -->
       <div class="card">
         <h2 class="card-title">Meals for Selected Day</h2>
@@ -707,6 +719,48 @@
         fiber: 28.8,
         fat: 54,
         sodium: 1620
+      };
+
+      const MICRO_TARGETS_90 = {
+        vitA_mcg: { label: "Vitamin A", target: 900, unit: "mcg" },
+        vitC_mg: { label: "Vitamin C", target: 72, unit: "mg" },
+        vitD_mcg: { label: "Vitamin D", target: 13.5, unit: "mcg" },
+        vitE_mg: { label: "Vitamin E", target: 9, unit: "mg" },
+        b1_mg: { label: "Thiamine (B1)", target: 1.35, unit: "mg" },
+        b2_mg: { label: "Riboflavin (B2)", target: 1.8, unit: "mg" },
+        b3_mg: { label: "Niacin (B3)", target: 12.6, unit: "mg" },
+        b5_mg: { label: "Pantothenic Acid (B5)", target: 4.5, unit: "mg" },
+        b6_mg: { label: "Vitamin B6", target: 1.71, unit: "mg" },
+        b7_mcg: { label: "Biotin (B7)", target: 36, unit: "mcg" },
+        b9_mcg: { label: "Folate (B9)", target: 270, unit: "mcg" },
+        b12_mcg: { label: "Vitamin B12", target: 1.98, unit: "mcg" },
+        calcium_mg: { label: "Calcium", target: 900, unit: "mg" },
+        iron_mg: { label: "Iron", target: 17.1, unit: "mg" },
+        magnesium_mg: { label: "Magnesium", target: 345.6, unit: "mg" },
+        zinc_mg: { label: "Zinc", target: 15.3, unit: "mg" },
+        copper_mg: { label: "Copper", target: 1.53, unit: "mg" },
+        chromium_mcg: { label: "Chromium", target: 45, unit: "mcg" }
+      };
+
+      const HERBALIFE_60G_MICROS = {
+        vitA_mcg: 210,
+        vitC_mg: 15,
+        vitD_mcg: 3.28,
+        vitE_mg: 5,
+        b1_mg: 0.45,
+        b2_mg: 0.45,
+        b3_mg: 5,
+        b5_mg: 2,
+        b6_mg: 0.8,
+        b7_mcg: 10,
+        b9_mcg: 60,
+        b12_mcg: 0.4,
+        calcium_mg: 164.45,
+        iron_mg: 3.5,
+        magnesium_mg: 50,
+        zinc_mg: 2.5,
+        copper_mg: 0.55,
+        chromium_mcg: 16
       };
 
       const MEAL_LABELS = {
@@ -1145,6 +1199,53 @@
           cardsGrid.appendChild(card);
         });
 
+        const microTotals = {};
+        Object.keys(MICRO_TARGETS_90).forEach((k) => { microTotals[k] = 0; });
+
+        ["breakfast", "lunch", "snack", "dinner"].forEach((slot) => {
+          (dayObj[slot] || []).forEach((entry) => {
+            const qty = Number(entry.qty) || 0;
+            if (qty <= 0) return;
+
+            if (entry.foodKey === "herbalife_60g_stack") {
+              const factor = qty / 60;
+              Object.keys(HERBALIFE_60G_MICROS).forEach((k) => {
+                microTotals[k] += HERBALIFE_60G_MICROS[k] * factor;
+              });
+            }
+
+            const food = FOODS[entry.foodKey];
+            if (food && food.micros) {
+              Object.keys(food.micros).forEach((k) => {
+                if (Object.prototype.hasOwnProperty.call(microTotals, k)) {
+                  microTotals[k] += (food.micros[k] || 0) * qty;
+                }
+              });
+            }
+          });
+        });
+
+        const microGrid = document.getElementById("microCardsGrid");
+        if (microGrid) {
+          microGrid.innerHTML = "";
+          Object.keys(MICRO_TARGETS_90).forEach((k) => {
+            const cfg = MICRO_TARGETS_90[k];
+            const val = microTotals[k] || 0;
+            const pct = Math.round((val / cfg.target) * 100);
+            const card = document.createElement("div");
+            card.className = "metric-card";
+            card.innerHTML = `
+              <div class="metric-top">
+                <span class="metric-name">${cfg.label}</span>
+                <span class="pill ${pct >= 85 ? "ok" : "warn"}">${pct}%</span>
+              </div>
+              <div class="metric-val">${val.toFixed(1)} <span class="muted">/ ${cfg.target} ${cfg.unit}</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, pct))}%"></div></div>
+            `;
+            microGrid.appendChild(card);
+          });
+        }
+
         const mealsGrid = document.getElementById("mealsGrid");
         mealsGrid.innerHTML = "";
         ["breakfast", "lunch", "snack", "dinner"].forEach((slot) => {
@@ -1519,6 +1620,18 @@
       });
 
       renderDailyView();
+
+      const toggleMicrosBtn = document.getElementById("toggleMicrosBtn");
+      if (toggleMicrosBtn) {
+        toggleMicrosBtn.addEventListener("click", () => {
+          const panel = document.getElementById("microsPanel");
+          const icon = document.getElementById("microsToggleIcon");
+          const isOpen = panel.style.display !== "none";
+          panel.style.display = isOpen ? "none" : "block";
+          toggleMicrosBtn.setAttribute("aria-expanded", String(!isOpen));
+          if (icon) icon.textContent = isOpen ? "+ Expand" : "- Collapse";
+        });
+      }
     })();
   </script>
 </body>
