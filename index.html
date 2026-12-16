@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nutri90 Tracker — 90% RDA Nutrition & Meal Planner</title>
+  <title>Nutrition Tracker</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -852,19 +852,23 @@
       }
 
       function loadState() {
+        const today = formatTodayISO();
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === "object" && parsed.days) {
-              return parsed;
+              return {
+                selectedDate: today,
+                days: parsed.days
+              };
             }
           }
         } catch (err) {
           console.warn("Storage load fallback:", err);
         }
         return {
-          selectedDate: formatTodayISO(),
+          selectedDate: today,
           days: {}
         };
       }
