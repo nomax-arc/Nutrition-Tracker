@@ -516,6 +516,90 @@
     .auth-gate-buttons button {
       flex: 1;
     }
+
+    .auth-error {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .auth-error.show {
+      display: block;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      padding-right: 60px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      min-height: 28px;
+      padding: 2px 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .password-toggle:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 4px 0;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .google-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #fff;
+      color: #1f2937;
+      border: 1px solid #cbd5e1;
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 0.84rem;
+      padding: 2px 0;
+      min-height: auto;
+      text-align: right;
+      align-self: flex-end;
+    }
+
+    .link-btn:hover {
+      background: transparent;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -539,18 +623,36 @@
 
   <!-- LOGIN FIRST GATE (SHOWN WHEN SIGNED OUT) -->
   <section id="loginGate" class="container">
+    <section id="loginGate" class="container">
     <div class="card auth-gate">
       <h2 class="card-title">Sign In to Nutrition Tracker</h2>
       <p class="muted" id="loginGateStatus">Sign in or create an account to open your nutrition tracker.</p>
+
+      <div id="authErrorBox" class="auth-error" role="alert" aria-live="polite" style="margin-top:10px;"></div>
+
       <div class="action-bar" style="margin-top:12px;">
         <input type="email" id="authEmailInput" placeholder="Email address" autocomplete="email" />
-        <input type="password" id="authPasswordInput" placeholder="Password (6+ chars)" autocomplete="current-password" />
+
+        <div class="password-wrap">
+          <input type="password" id="authPasswordInput" placeholder="Password (6+ chars)" autocomplete="current-password" />
+          <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password">Show</button>
+        </div>
+
+        <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
+
         <div class="auth-gate-buttons">
           <button type="button" class="primary" id="signInBtn">Sign In</button>
           <button type="button" id="signUpBtn">Create Account</button>
         </div>
+
+        <div class="auth-divider">or</div>
+
+        <button type="button" class="google-btn" id="googleSignInBtn">
+          <span>Continue with Google</span>
+        </button>
       </div>
     </div>
+  </section>
   </section>
 
   <!-- NUTRITION TRACKER APP (SHOWN AFTER SIGN IN) -->
@@ -1624,41 +1726,150 @@
       });
 
       // Auth controls
+      // Auth helpers & validation
+      function showAuthError(msg) {
+        const box = document.getElementById("authErrorBox");
+        if (!box) return showStatus(msg);
+        box.textContent = msg;
+        box.classList.add("show");
+      }
+
+      function clearAuthError() {
+        const box = document.getElementById("authErrorBox");
+        if (box) {
+          box.textContent = "";
+          box.classList.remove("show");
+        }
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function getFriendlyAuthError(err) {
+        const code = err && err.code ? err.code : "";
+        switch (code) {
+          case "auth/invalid-email":
+            return "Please enter a valid email address.";
+          case "auth/missing-password":
+            return "Please enter your password.";
+          case "auth/wrong-password":
+          case "auth/invalid-credential":
+          case "auth/invalid-login-credentials":
+            return "Incorrect email or password. Please try again.";
+          case "auth/user-not-found":
+            return "No account found with this email. Click Create Account to register.";
+          case "auth/email-already-in-use":
+            return "An account with this email already exists. Try signing in instead.";
+          case "auth/weak-password":
+            return "Password is too weak. Use at least 6 characters.";
+          case "auth/too-many-requests":
+            return "Too many failed attempts. Please wait a minute or reset your password.";
+          case "auth/popup-closed-by-user":
+            return "Google sign-in popup was closed before completing.";
+          case "auth/network-request-failed":
+            return "Network error. Check your internet connection and try again.";
+          default:
+            return (err && err.message) || "Authentication failed. Please try again.";
+        }
+      }
+
+      // Show / Hide password
+      const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+      if (togglePasswordBtn) {
+        togglePasswordBtn.addEventListener("click", () => {
+          const passInput = document.getElementById("authPasswordInput");
+          const isHidden = passInput.type === "password";
+          passInput.type = isHidden ? "text" : "password";
+          togglePasswordBtn.textContent = isHidden ? "Hide" : "Show";
+        });
+      }
+
+      // Clear error message as user types
+      ["authEmailInput", "authPasswordInput"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", clearAuthError);
+      });
+
+      // Press Enter in password box to sign in
+      document.getElementById("authPasswordInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("signInBtn").click();
+      });
+
+      // Create Account
       document.getElementById("signUpBtn").addEventListener("click", async () => {
-        if (!auth) return showStatus("Firebase is not initialized yet.");
+        clearAuthError();
+        if (!auth) return showAuthError("Firebase is not initialized yet.");
         const email = document.getElementById("authEmailInput").value.trim();
         const pass = document.getElementById("authPasswordInput").value;
-        if (!email || pass.length < 6) {
-          return showStatus("Enter a valid email and a password of at least 6 characters.");
-        }
+        if (!email) return showAuthError("Please enter your email address.");
+        if (!isValidEmail(email)) return showAuthError("Please enter a valid email address.");
+        if (!pass) return showAuthError("Please enter a password.");
+        if (pass.length < 6) return showAuthError("Password must be at least 6 characters long.");
+
         try {
           await auth.createUserWithEmailAndPassword(email, pass);
           document.getElementById("authPasswordInput").value = "";
           showStatus("Account created and signed in.");
         } catch (err) {
-          showStatus(err.message || "Could not create account.");
+          showAuthError(getFriendlyAuthError(err));
         }
       });
 
+      // Sign In
       document.getElementById("signInBtn").addEventListener("click", async () => {
-        if (!auth) return showStatus("Firebase is not initialized yet.");
+        clearAuthError();
+        if (!auth) return showAuthError("Firebase is not initialized yet.");
         const email = document.getElementById("authEmailInput").value.trim();
         const pass = document.getElementById("authPasswordInput").value;
-        if (!email || !pass) {
-          return showStatus("Enter both email and password to sign in.");
-        }
+        if (!email) return showAuthError("Please enter your email address.");
+        if (!isValidEmail(email)) return showAuthError("Please enter a valid email address.");
+        if (!pass) return showAuthError("Please enter your password.");
+
         try {
           await auth.signInWithEmailAndPassword(email, pass);
           document.getElementById("authPasswordInput").value = "";
           showStatus("Signed in and synced your history.");
         } catch (err) {
-          showStatus(err.message || "Sign in failed.");
+          showAuthError(getFriendlyAuthError(err));
         }
       });
 
+      // Forgot Password
+      document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
+        clearAuthError();
+        if (!auth) return showAuthError("Firebase is not initialized yet.");
+        const email = document.getElementById("authEmailInput").value.trim();
+        if (!email || !isValidEmail(email)) {
+          return showAuthError("Enter your valid email address first, then click Forgot password?.");
+        }
+        try {
+          await auth.sendPasswordResetEmail(email);
+          const gateStatusEl = document.getElementById("loginGateStatus");
+          if (gateStatusEl) gateStatusEl.textContent = "Password reset link sent! Check your email inbox (and spam folder).";
+        } catch (err) {
+          showAuthError(getFriendlyAuthError(err));
+        }
+      });
+
+      // Google Sign-In
+      document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+        clearAuthError();
+        if (!auth) return showAuthError("Firebase is not initialized yet.");
+        const provider = new firebase.auth.GoogleAuthProvider();
+        try {
+          await auth.signInWithPopup(provider);
+          showStatus("Signed in with Google.");
+        } catch (err) {
+          showAuthError(getFriendlyAuthError(err));
+        }
+      });
+
+      // Sign Out
       document.getElementById("signOutBtn").addEventListener("click", async () => {
         if (!auth) return;
         await auth.signOut();
+        clearAuthError();
         showStatus("Signed out.");
       });
 
