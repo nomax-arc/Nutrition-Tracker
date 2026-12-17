@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nutrition Tracker</title>
+  <title>Nutri90 Tracker</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -88,9 +88,7 @@
     }
 
     @media (min-width: 768px) {
-      .nav-group {
-        width: auto;
-      }
+      .nav-group { width: auto; }
     }
 
     button, input, select, textarea {
@@ -107,11 +105,16 @@
       border-radius: 10px;
       font-weight: 600;
       min-height: 40px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       background: var(--surface-alt);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     button.primary {
@@ -120,7 +123,7 @@
       border-color: var(--primary);
     }
 
-    button.primary:hover {
+    button.primary:hover:not(:disabled) {
       background: #115e59;
     }
 
@@ -130,7 +133,7 @@
       background: #fff;
     }
 
-    button.danger:hover {
+    button.danger:hover:not(:disabled) {
       background: var(--rose-soft);
     }
 
@@ -199,6 +202,12 @@
       width: 100%;
     }
 
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
     .date-bar input[type="date"] {
       width: auto;
       min-height: 40px;
@@ -212,9 +221,7 @@
     }
 
     @media (min-width: 768px) {
-      .action-bar {
-        width: auto;
-      }
+      .action-bar { width: auto; }
     }
 
     .score-header {
@@ -232,10 +239,10 @@
     }
 
     .score-big {
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--primary);
-      line-height: 1.1;
+      line-height: 1.2;
     }
 
     .grid-3 {
@@ -245,15 +252,11 @@
     }
 
     @media (min-width: 640px) {
-      .grid-3 {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (min-width: 960px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
     .metric-card {
@@ -289,7 +292,7 @@
     .pill.bad { background: var(--rose-soft); color: var(--rose); }
 
     .metric-val {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
     }
 
@@ -353,20 +356,28 @@
 
     .chip {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       background: #fff;
       border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 6px 11px;
+      border-radius: 12px;
+      padding: 6px 10px;
       font-size: 0.85rem;
     }
 
     .chip input {
-      width: 66px;
+      width: 72px;
       padding: 3px 6px;
       min-height: 28px;
       font-size: 0.84rem;
+    }
+
+    .chip select {
+      width: auto;
+      padding: 3px 6px;
+      min-height: 28px;
+      font-size: 0.82rem;
     }
 
     .meals-grid {
@@ -376,9 +387,7 @@
     }
 
     @media (min-width: 768px) {
-      .meals-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .meals-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .meal-box {
@@ -406,9 +415,7 @@
       font-size: 0.88rem;
     }
 
-    .entry-row:first-child {
-      border-top: none;
-    }
+    .entry-row:first-child { border-top: none; }
 
     .mini-btn {
       padding: 4px 8px;
@@ -428,15 +435,13 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: #fff;
       border-radius: 16px;
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 18px;
@@ -451,9 +456,8 @@
     }
 
     @media (min-width: 520px) {
-      .form-grid.two {
-        grid-template-columns: 1fr 1fr;
-      }
+      .form-grid.two { grid-template-columns: 1fr 1fr; }
+      .form-grid.three { grid-template-columns: repeat(3, 1fr); }
     }
 
     label {
@@ -476,9 +480,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
 
     .status-banner {
       padding: 10px 12px;
@@ -490,13 +492,13 @@
       display: none;
     }
 
-    .status-banner.show {
-      display: block;
-    }
+    .status-banner.show { display: block; }
 
+    /* Login Gate */
     .auth-gate {
       max-width: 440px;
       margin: 28px auto;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
     .auth-gate .action-bar {
@@ -504,52 +506,59 @@
       width: 100%;
     }
 
-    .auth-gate input {
-      max-width: none !important;
-    }
+    .auth-gate input { max-width: none !important; }
 
     .auth-gate-buttons {
       display: flex;
       gap: 8px;
     }
 
-    .auth-gate-buttons button {
-      flex: 1;
-    }
+    .auth-gate-buttons button { flex: 1; }
 
     .auth-error {
       background: #fee2e2;
       color: #b91c1c;
       border: 1px solid #fecaca;
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       font-size: 0.85rem;
       display: none;
     }
 
-    .auth-error.show {
-      display: block;
+    .auth-error.show { display: block; }
+
+    .auth-info {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      display: none;
     }
+
+    .auth-info.show { display: block; }
 
     .password-wrap {
       position: relative;
       display: flex;
       align-items: center;
+      width: 100%;
     }
 
-    .password-wrap input {
-      padding-right: 60px;
-    }
+    .password-wrap input { padding-right: 46px; }
 
     .password-toggle {
       position: absolute;
-      right: 8px;
+      right: 6px;
       background: transparent;
       border: none;
-      min-height: 28px;
-      padding: 2px 6px;
-      font-size: 0.8rem;
+      min-height: 30px;
+      padding: 4px 6px;
       color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .password-toggle:hover {
@@ -578,12 +587,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
       background: #fff;
       color: #1f2937;
       border: 1px solid #cbd5e1;
+      font-weight: 600;
     }
+
+    .google-btn:hover:not(:disabled) { background: #f8fafc; }
 
     .link-btn {
       background: transparent;
@@ -600,6 +612,40 @@
       background: transparent;
       text-decoration: underline;
     }
+
+    .custom-dish-tag {
+      font-size: 0.72rem;
+      background: var(--primary-soft);
+      color: #0f5132;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+
+    .search-list {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
+    .search-item {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .search-item:hover, .search-item.selected {
+      background: var(--primary-soft);
+    }
+
+    .search-item:last-child { border-bottom: none; }
   </style>
 </head>
 <body>
@@ -609,10 +655,10 @@
         <div class="brand-badge">90%</div>
         <div>
           <h1 class="brand-title">Nutri90 Tracker</h1>
-          <p class="brand-sub" id="headerSub">30yo Male Benchmark • Local Cache + Cloud Sync (10% Deficit)</p>
+          <p class="brand-sub" id="headerSub">30yo Male Benchmark • Sign In Required (10% Deficit)</p>
         </div>
       </div>
-      <nav class="nav-group" aria-label="Main sections">
+      <nav class="nav-group" id="mainNav" aria-label="Main sections" style="display:none;">
         <button type="button" class="nav-btn active" data-view="daily">Daily Planner</button>
         <button type="button" class="nav-btn" data-view="weekly">Weekly (7d)</button>
         <button type="button" class="nav-btn" data-view="monthly">Monthly (30d)</button>
@@ -623,19 +669,34 @@
 
   <!-- LOGIN FIRST GATE (SHOWN WHEN SIGNED OUT) -->
   <section id="loginGate" class="container">
-    <section id="loginGate" class="container">
     <div class="card auth-gate">
-      <h2 class="card-title">Sign In to Nutrition Tracker</h2>
-      <p class="muted" id="loginGateStatus">Sign in or create an account to open your nutrition tracker.</p>
+      <h2 class="card-title" style="font-size:1.25rem;">Sign In to Nutri90 Tracker</h2>
+      <p class="muted" id="loginGateStatus" style="margin-top:2px;">Sign in or create an account to open your private nutrition dashboard.</p>
 
       <div id="authErrorBox" class="auth-error" role="alert" aria-live="polite" style="margin-top:10px;"></div>
+      <div id="authInfoBox" class="auth-info" role="status" aria-live="polite" style="margin-top:10px;"></div>
 
-      <div class="action-bar" style="margin-top:12px;">
-        <input type="email" id="authEmailInput" placeholder="Email address" autocomplete="email" />
+      <div class="action-bar" style="margin-top:14px;">
+        <div>
+          <label for="authEmailInput">Email address</label>
+          <input type="email" id="authEmailInput" placeholder="you@example.com" autocomplete="email" />
+        </div>
 
-        <div class="password-wrap">
-          <input type="password" id="authPasswordInput" placeholder="Password (6+ chars)" autocomplete="current-password" />
-          <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password">Show</button>
+        <div>
+          <label for="authPasswordInput">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="authPasswordInput" placeholder="Enter password (6+ chars)" autocomplete="current-password" />
+            <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password" title="Show or hide password">
+              <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg id="eyeOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
@@ -648,11 +709,16 @@
         <div class="auth-divider">or</div>
 
         <button type="button" class="google-btn" id="googleSignInBtn">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/>
+          </svg>
           <span>Continue with Google</span>
         </button>
       </div>
     </div>
-  </section>
   </section>
 
   <!-- NUTRITION TRACKER APP (SHOWN AFTER SIGN IN) -->
@@ -680,8 +746,9 @@
             <button type="button" id="todayBtn">Today</button>
           </div>
           <div class="action-bar">
-            <button type="button" class="primary" id="suggestBtn">Suggest Remaining Meals</button>
-            <button type="button" id="openLogModalBtn">+ Log Food</button>
+            <button type="button" class="primary" id="openLogModalBtn">+ Log Food</button>
+            <button type="button" id="openCustomDishBtn">+ Add Custom Dish</button>
+            <button type="button" id="suggestBtn">Suggest Meals</button>
             <button type="button" class="danger" id="clearDayBtn">Clear Day</button>
           </div>
         </div>
@@ -689,15 +756,15 @@
 
       <!-- QUICK TEXT LOG (NATURAL LANGUAGE PARSER) -->
       <div class="card" id="quickTextCard">
-        <h2 class="card-title">Quick Text Log (Natural Language)</h2>
+        <h2 class="card-title">Quick Text Log (Natural Language — Indian &amp; Daily Dishes)</h2>
         <p class="muted">
-          Type meals in plain English—for example: <em>"For morning I had 2 whole wheat rotis, 6 almonds, 2 walnuts, 2 figs, 200ml milk"</em> or <em>"For breakfast I had herbalife 60g stack"</em>. Review the items below before adding.
+          Type meals in plain English—for example: <em>"For lunch I had tomato curry (100g), white cooked rice (250g) and 2 eggs"</em> or <em>"Breakfast: 2 whole wheat rotis, 6 almonds, 2 walnuts, 2 figs, 200ml milk"</em>. Custom dishes you save are automatically recognized here too.
         </p>
         <div class="parser-form">
           <textarea
             id="quickTextInput"
             rows="2"
-            placeholder="e.g. For morning I had 2 whole wheat rotis, 6 almonds, 2 walnuts, 2 figs, 200ml milk... or herbalife 60g stack"
+            placeholder="e.g. For lunch I had tomato curry (100g) and white cooked rice (250g) and 2 eggs"
           ></textarea>
           <div class="parser-controls">
             <select id="parserMealSelect" aria-label="Target meal slot">
@@ -715,6 +782,7 @@
         <div id="parsedPreviewBox" class="preview-box" style="display:none;">
           <strong>Review Parsed Items Before Logging:</strong>
           <div id="parsedChips" class="chip-list"></div>
+          <div id="unmatchedNote" class="muted" style="margin-bottom:8px; color:#b45309; display:none;"></div>
           <div class="controls-row">
             <span class="muted" id="parsedSummaryText"></span>
             <div class="action-bar">
@@ -733,7 +801,7 @@
           <div>
             <div class="muted">DAILY 90% RDA TARGET OVERVIEW</div>
             <div class="score-big" id="scoreSummaryLine">0 / 2,070 kcal</div>
-            <div class="muted" id="scoreSubLine">Logged 0 items across 4 meal slots.</div>
+            <div class="muted" id="scoreSubLine">Logged 0 items across 0/4 meal slots.</div>
           </div>
           <div>
             <span class="pill ok" id="coveragePill">0% Avg Coverage</span>
@@ -754,7 +822,7 @@
           <span id="microsToggleIcon">+ Expand</span>
         </button>
         <div id="microsPanel" style="display:none; margin-top:12px;">
-          <p class="muted" style="margin-top:0;">Daily totals from logged foods compared against your 90% RDA benchmark.</p>
+          <p class="muted" style="margin-top:0;">Daily totals from logged foods that carry micronutrient profiles compared against your 90% RDA benchmark.</p>
           <div class="grid-3" id="microCardsGrid"></div>
         </div>
       </div>
@@ -813,9 +881,15 @@
     <!-- BACKUP & CSV VIEW -->
     <section id="view-data" class="view-section" style="display:none;">
       <div class="card">
+        <h2 class="card-title">Saved Custom Dishes</h2>
+        <p class="muted">Custom dishes you create are saved to your account and recognized by both manual logging and the Quick Text Log parser.</p>
+        <div id="customDishesList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
         <h2 class="card-title">Backup, Restore &amp; CSV Export</h2>
         <p class="muted">
-          Entries are cached locally in this browser via <code>localStorage</code> and synced to your signed-in Firebase account under <code>users/&lt;uid&gt;/trackerState</code>. Download a JSON backup regularly, restore from a backup file anytime, or export CSV for spreadsheets.
+          Entries and custom dishes are cached locally in this browser via <code>localStorage</code> and synced to your signed-in Firebase account under <code>users/&lt;uid&gt;/trackerState</code>.
         </p>
         <div class="action-bar" style="margin-top:12px;">
           <button type="button" class="primary" id="exportJsonBtn">Download JSON Backup</button>
@@ -827,7 +901,7 @@
     </section>
   </main>
 
-  <!-- MANUAL LOG MODAL -->
+  <!-- MANUAL LOG MODAL (SEARCHABLE) -->
   <div class="modal-backdrop" id="logModal" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
     <div class="modal">
       <div class="controls-row">
@@ -845,8 +919,13 @@
           </select>
         </div>
         <div>
-          <label for="modalFoodSelect">Food Item</label>
-          <select id="modalFoodSelect"></select>
+          <label for="modalFoodSearch">Search Dish (<span id="catalogCountLabel">0</span> items available)</label>
+          <input type="text" id="modalFoodSearch" placeholder="Type e.g. tomato curry, dosa, biryani, egg, dal..." />
+          <div id="modalSearchResults" class="search-list"></div>
+        </div>
+        <div>
+          <label for="modalSelectedFoodLabel">Selected Dish</label>
+          <input type="text" id="modalSelectedFoodLabel" readonly style="background:#f8fafc;" />
         </div>
         <div>
           <label for="modalQtyInput" id="modalQtyLabel">Quantity</label>
@@ -859,13 +938,73 @@
     </div>
   </div>
 
+  <!-- ADD CUSTOM DISH MODAL -->
+  <div class="modal-backdrop" id="customDishModal" role="dialog" aria-modal="true" aria-labelledby="customDishTitle">
+    <div class="modal">
+      <div class="controls-row">
+        <h2 class="card-title" id="customDishTitle" style="margin:0;">Add Custom Dish</h2>
+        <button type="button" class="mini-btn" id="closeCustomDishBtn">Close</button>
+      </div>
+      <p class="muted" style="margin:6px 0 0;">Enter nutrients for the <strong>serving size</strong> you specify below. We will scale it automatically whenever you log different amounts.</p>
+      <div class="form-grid two">
+        <div style="grid-column: 1 / -1;">
+          <label for="cdName">Dish Name *</label>
+          <input type="text" id="cdName" placeholder="e.g. Homemade Tomato Egg Curry" />
+        </div>
+        <div>
+          <label for="cdUnit">Unit *</label>
+          <select id="cdUnit">
+            <option value="g">g (grams)</option>
+            <option value="ml">ml (milliliters)</option>
+            <option value="unit">unit (piece / bowl / plate)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cdServing">Serving Size for Nutrients Below *</label>
+          <input type="number" id="cdServing" step="any" min="0.1" value="100" />
+        </div>
+        <div>
+          <label for="cdKcal">Calories (kcal) *</label>
+          <input type="number" id="cdKcal" step="any" min="0" value="0" />
+        </div>
+        <div>
+          <label for="cdProtein">Protein (g)</label>
+          <input type="number" id="cdProtein" step="any" min="0" value="0" />
+        </div>
+        <div>
+          <label for="cdCarbs">Carbohydrates (g)</label>
+          <input type="number" id="cdCarbs" step="any" min="0" value="0" />
+        </div>
+        <div>
+          <label for="cdFiber">Fiber (g)</label>
+          <input type="number" id="cdFiber" step="any" min="0" value="0" />
+        </div>
+        <div>
+          <label for="cdFat">Fat (g)</label>
+          <input type="number" id="cdFat" step="any" min="0" value="0" />
+        </div>
+        <div>
+          <label for="cdSodium">Sodium (mg)</label>
+          <input type="number" id="cdSodium" step="any" min="0" value="0" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label for="cdAliases">Optional Nicknames / Aliases (comma-separated)</label>
+          <input type="text" id="cdAliases" placeholder="e.g. tamatar egg curry, tomato anda" />
+        </div>
+      </div>
+      <div class="action-bar">
+        <button type="button" class="primary" id="saveCustomDishBtn">Save Custom Dish</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
   <script>
     (function () {
-      const STORAGE_KEY = "nutri90_tracker_v2_data";
+      const STORAGE_KEY = "nutri90_tracker_v3_data";
 
       const FIREBASE_CONFIG = {
         apiKey: "AIzaSyB_ySNR8U3EMFaqQDcGuw0REXt9kdwcoFM",
@@ -908,27 +1047,6 @@
         chromium_mcg: { label: "Chromium", target: 45, unit: "mcg" }
       };
 
-      const HERBALIFE_60G_MICROS = {
-        vitA_mcg: 210,
-        vitC_mg: 15,
-        vitD_mcg: 3.28,
-        vitE_mg: 5,
-        b1_mg: 0.45,
-        b2_mg: 0.45,
-        b3_mg: 5,
-        b5_mg: 2,
-        b6_mg: 0.8,
-        b7_mcg: 10,
-        b9_mcg: 60,
-        b12_mcg: 0.4,
-        calcium_mg: 164.45,
-        iron_mg: 3.5,
-        magnesium_mg: 50,
-        zinc_mg: 2.5,
-        copper_mg: 0.55,
-        chromium_mcg: 16
-      };
-
       const MEAL_LABELS = {
         breakfast: "Breakfast",
         lunch: "Lunch",
@@ -936,153 +1054,212 @@
         dinner: "Dinner"
       };
 
-      // Nutrition per base unit ("g", "ml", or "unit")
-      const FOODS = {
-        whole_wheat_roti: {
-          name: "Whole Wheat Roti (medium, ~35g)",
-          unit: "unit",
-          defaultQty: 2,
-          perUnit: { kcal: 104, protein: 3.4, carbs: 19.5, fiber: 2.2, fat: 1.3, sodium: 95 },
-          aliases: ["whole wheat roti", "whole wheat rotis", "wheat roti", "wheat rotis", "roti", "rotis", "chapati", "chapatis"]
-        },
-        almond: {
-          name: "Almonds (single nut)",
-          unit: "unit",
-          defaultQty: 6,
-          perUnit: { kcal: 7, protein: 0.25, carbs: 0.25, fiber: 0.15, fat: 0.6, sodium: 0 },
-          aliases: ["almond", "almonds", "badam"]
-        },
-        walnut: {
-          name: "Walnuts (whole nut)",
-          unit: "unit",
-          defaultQty: 2,
-          perUnit: { kcal: 26, protein: 0.6, carbs: 0.5, fiber: 0.3, fat: 2.6, sodium: 0 },
-          aliases: ["walnut", "walnuts", "akhrot"]
-        },
-        dried_fig: {
-          name: "Dried Fig (anjeer)",
-          unit: "unit",
-          defaultQty: 2,
-          perUnit: { kcal: 21, protein: 0.3, carbs: 5.4, fiber: 0.8, fat: 0.1, sodium: 1 },
-          aliases: ["fig", "figs", "dried fig", "dried figs", "anjeer"]
-        },
-        milk: {
-          name: "Milk (ml)",
-          unit: "ml",
-          defaultQty: 200,
-          perUnit: { kcal: 0.62, protein: 0.032, carbs: 0.048, fiber: 0, fat: 0.033, sodium: 0.45 },
-          aliases: ["milk", "glass of milk", "ml milk"]
-        },
-        herbalife_60g_stack: {
-          name: "Herbalife 60g Stack",
-          unit: "g",
-          defaultQty: 60,
+      // Compact helper to build built-in catalog items concisely
+      // For unit === "g" or "ml", values passed are per 100g / 100ml and normalized to per-1g / per-1ml.
+      // For unit === "unit", values passed are per 1 unit.
+      function mkFood(name, unit, defaultQty, kcal, protein, carbs, fiber, fat, sodium, aliases) {
+        const div = (unit === "g" || unit === "ml") ? 100 : 1;
+        return {
+          name,
+          unit,
+          defaultQty,
           perUnit: {
-            kcal: 230.5 / 60,
-            protein: 27.25 / 60,
-            carbs: 23.4 / 60,
-            fiber: 3 / 60,
-            fat: 3.03 / 60,
-            sodium: 392.78 / 60
+            kcal: kcal / div,
+            protein: protein / div,
+            carbs: carbs / div,
+            fiber: fiber / div,
+            fat: fat / div,
+            sodium: sodium / div
           },
-          aliases: ["herbalife 60g stack", "herbalife stack", "60g stack", "herbalife 60 g stack"]
-        },
-        beef_curry: {
-          name: "Beef Curry (grams)",
-          unit: "g",
-          defaultQty: 150,
-          perUnit: { kcal: 1.9, protein: 0.17, carbs: 0.04, fiber: 0.01, fat: 0.12, sodium: 2.8 },
-          aliases: ["beef curry", "beef", "meat", "curry"]
-        },
-        cooked_rice: {
-          name: "White Cooked Rice (grams)",
-          unit: "g",
-          defaultQty: 150,
-          perUnit: { kcal: 1.3, protein: 0.027, carbs: 0.28, fiber: 0.004, fat: 0.003, sodium: 0.02 },
-          aliases: ["white cooked rice", "cooked rice", "white rice", "rice"]
-        },
-        fried_chicken: {
-          name: "Fried Chicken (grams)",
-          unit: "g",
-          defaultQty: 120,
-          perUnit: { kcal: 2.2, protein: 0.21, carbs: 0.06, fiber: 0.005, fat: 0.12, sodium: 3.1 },
-          aliases: ["fried chicken", "chicken"]
-        },
-        lemon_rice: {
-          name: "Lemon Rice with Groundnuts (grams)",
-          unit: "g",
-          defaultQty: 200,
-          perUnit: { kcal: 1.65, protein: 0.038, carbs: 0.24, fiber: 0.018, fat: 0.06, sodium: 2.2 },
-          aliases: ["lemon rice", "groundnut lemon rice"]
-        },
-        carrot: {
-          name: "Carrots (grams)",
-          unit: "g",
-          defaultQty: 100,
-          perUnit: { kcal: 0.41, protein: 0.009, carbs: 0.096, fiber: 0.028, fat: 0.002, sodium: 0.69 },
-          aliases: ["carrot", "carrots"]
-        },
-        papaya: {
-          name: "Papaya (grams)",
-          unit: "g",
-          defaultQty: 150,
-          perUnit: { kcal: 0.43, protein: 0.005, carbs: 0.11, fiber: 0.017, fat: 0.003, sodium: 0.08 },
-          aliases: ["papaya", "papayas"]
-        },
-        guava: {
-          name: "Guava (grams)",
-          unit: "g",
-          defaultQty: 150,
-          perUnit: { kcal: 0.68, protein: 0.026, carbs: 0.143, fiber: 0.054, fat: 0.01, sodium: 0.02 },
-          aliases: ["guava", "guavas"]
-        },
-        egg: {
-          name: "Egg (whole)",
-          unit: "unit",
-          defaultQty: 2,
-          perUnit: { kcal: 72, protein: 6.3, carbs: 0.4, fiber: 0, fat: 4.8, sodium: 71 },
-          aliases: ["egg", "eggs"]
-        },
-        dal: {
-          name: "Dal / Lentils (grams)",
-          unit: "g",
-          defaultQty: 150,
-          perUnit: { kcal: 1.05, protein: 0.065, carbs: 0.15, fiber: 0.04, fat: 0.02, sodium: 1.8 },
-          aliases: ["dal", "dals", "lentil", "lentils"]
-        }
+          aliases: aliases || [name.toLowerCase()]
+        };
+      }
+
+      // Broad Indian & Everyday Staple Catalog (excludes mutton and chia seeds)
+      const BASE_FOODS = {
+        // --- Breads & Rotis ---
+        whole_wheat_roti: mkFood("Whole Wheat Roti (medium)", "unit", 2, 104, 3.4, 19.5, 2.2, 1.3, 95, ["whole wheat roti", "whole wheat rotis", "wheat roti", "wheat rotis", "roti", "rotis", "chapati", "chapatis", "phulka", "phulkas"]),
+        jowar_roti: mkFood("Jowar Roti / Bhakri", "unit", 2, 110, 3.1, 22, 3.0, 0.9, 60, ["jowar roti", "jowar rotis", "jowar bhakri", "bhakri"]),
+        ragi_roti: mkFood("Ragi Roti", "unit", 2, 115, 2.6, 22.5, 3.5, 1.2, 65, ["ragi roti", "ragi rotis"]),
+        bajra_roti: mkFood("Bajra Roti", "unit", 2, 118, 3.2, 21, 3.2, 1.6, 65, ["bajra roti", "bajra rotis"]),
+        plain_paratha: mkFood("Plain Paratha", "unit", 1, 180, 4.0, 24, 2.2, 7.5, 170, ["plain paratha", "paratha", "parathas"]),
+        aloo_paratha: mkFood("Aloo Paratha", "unit", 1, 230, 5.0, 34, 3.5, 8.2, 320, ["aloo paratha", "potato paratha"]),
+        paneer_paratha: mkFood("Paneer Paratha", "unit", 1, 285, 10.5, 28, 2.5, 14.5, 360, ["paneer paratha"]),
+        naan: mkFood("Plain Naan", "unit", 1, 260, 8.0, 45, 2.0, 5.0, 420, ["naan", "plain naan"]),
+        butter_naan: mkFood("Butter Naan", "unit", 1, 310, 8.0, 45, 2.0, 10.5, 480, ["butter naan"]),
+        garlic_naan: mkFood("Garlic Naan", "unit", 1, 320, 8.5, 46, 2.2, 11.0, 500, ["garlic naan"]),
+        poori: mkFood("Poori (deep fried)", "unit", 2, 115, 2.2, 13, 1.2, 6.0, 110, ["poori", "puri", "pooris", "puris"]),
+        bhatura: mkFood("Bhatura", "unit", 1, 260, 5.8, 32, 1.5, 12.0, 350, ["bhatura", "bhature"]),
+        brown_bread: mkFood("Whole Wheat Bread Slice", "unit", 2, 72, 2.8, 12.8, 1.9, 1.0, 130, ["brown bread", "whole wheat bread", "bread slice", "bread"]),
+        white_bread: mkFood("White Bread Slice", "unit", 2, 75, 2.4, 14.2, 0.7, 0.9, 140, ["white bread", "toast"]),
+
+        // --- South Indian Breakfast ---
+        idli: mkFood("Idli (steamed rice cake)", "unit", 3, 58, 1.8, 12.0, 0.8, 0.2, 85, ["idli", "idlis", "idly"]),
+        plain_dosa: mkFood("Plain Dosa", "unit", 1, 133, 3.0, 22, 1.2, 3.5, 190, ["plain dosa", "dosa", "dosas"]),
+        masala_dosa: mkFood("Masala Dosa", "unit", 1, 250, 5.0, 38, 3.2, 8.5, 420, ["masala dosa"]),
+        rava_dosa: mkFood("Rava Dosa", "unit", 1, 190, 3.5, 28, 1.5, 7.0, 280, ["rava dosa"]),
+        pesarattu: mkFood("Pesarattu (moong dosa)", "unit", 1, 165, 7.5, 24, 3.5, 4.0, 220, ["pesarattu", "moong dosa"]),
+        uttapam: mkFood("Onion Uttapam", "unit", 1, 185, 4.5, 30, 2.2, 5.0, 270, ["uttapam", "onion uttapam"]),
+        vada: mkFood("Medu Vada", "unit", 2, 155, 4.2, 16, 1.8, 8.5, 210, ["medu vada", "vada", "vadas"]),
+        upma: mkFood("Rava Upma (g)", "g", 200, 125, 3.2, 19, 1.8, 4.0, 280, ["rava upma", "upma"]),
+        pongal: mkFood("Ven Pongal (g)", "g", 200, 160, 4.2, 22, 1.2, 6.2, 310, ["ven pongal", "pongal"]),
+        poha: mkFood("Kanda Poha (g)", "g", 200, 130, 2.6, 22, 1.6, 3.6, 270, ["kanda poha", "poha"]),
+        ragi_malt: mkFood("Ragi Malt / Ambali (ml)", "ml", 250, 62, 1.8, 12.5, 1.4, 0.5, 45, ["ragi malt", "ragi ambali", "ragi porridge"]),
+        oats_porridge: mkFood("Oats Porridge (g)", "g", 200, 72, 2.6, 12, 1.8, 1.4, 35, ["oats porridge", "oats", "oatmeal"]),
+
+        // --- Rice Dishes ---
+        cooked_rice: mkFood("White Cooked Rice (g)", "g", 200, 130, 2.7, 28.2, 0.4, 0.3, 2, ["white cooked rice", "cooked white rice", "cooked rice", "white rice", "steamed rice", "rice"]),
+        brown_rice: mkFood("Brown Cooked Rice (g)", "g", 200, 112, 2.6, 23.5, 1.8, 0.9, 5, ["brown cooked rice", "brown rice"]),
+        lemon_rice: mkFood("Lemon Rice with Groundnuts (g)", "g", 200, 165, 3.8, 24, 1.8, 6.0, 220, ["lemon rice", "groundnut lemon rice", "chitranna"]),
+        curd_rice: mkFood("Curd Rice / Daddojanam (g)", "g", 200, 120, 3.5, 19, 0.5, 3.2, 210, ["curd rice", "daddojanam", "thayir sadam"]),
+        tomato_rice: mkFood("Tomato Rice (g)", "g", 200, 150, 3.0, 25, 1.4, 4.2, 290, ["tomato rice", "thakkali sadam"]),
+        tamarind_rice: mkFood("Tamarind Rice / Puliyogare (g)", "g", 200, 175, 3.5, 27, 1.6, 6.0, 340, ["tamarind rice", "puliyogare", "pulihora"]),
+        jeera_rice: mkFood("Jeera Rice (g)", "g", 200, 155, 2.9, 28, 0.6, 3.5, 190, ["jeera rice"]),
+        veg_pulao: mkFood("Vegetable Pulao (g)", "g", 200, 148, 3.2, 24, 1.9, 4.2, 280, ["vegetable pulao", "veg pulao", "pulao"]),
+        veg_biryani: mkFood("Vegetable Biryani (g)", "g", 250, 165, 3.8, 26, 2.2, 5.2, 340, ["vegetable biryani", "veg biryani"]),
+        chicken_biryani: mkFood("Chicken Biryani (g)", "g", 250, 192, 10.5, 24, 1.2, 6.2, 390, ["chicken biryani", "hyderabadi chicken biryani", "biryani"]),
+        egg_biryani: mkFood("Egg Biryani (g)", "g", 250, 178, 7.2, 24, 1.2, 5.8, 350, ["egg biryani"]),
+        fish_biryani: mkFood("Fish Biryani (g)", "g", 250, 185, 11.0, 23, 1.2, 5.4, 370, ["fish biryani"]),
+        khichdi: mkFood("Moong Dal Khichdi (g)", "g", 250, 115, 4.2, 19, 2.0, 2.4, 240, ["moong dal khichdi", "dal khichdi", "khichdi"]),
+        fried_rice_veg: mkFood("Veg Fried Rice (g)", "g", 200, 168, 3.4, 27, 1.8, 5.0, 410, ["veg fried rice", "fried rice"]),
+        fried_rice_egg: mkFood("Egg Fried Rice (g)", "g", 200, 182, 6.2, 26, 1.5, 6.0, 420, ["egg fried rice"]),
+        fried_rice_chicken: mkFood("Chicken Fried Rice (g)", "g", 200, 195, 9.5, 25, 1.4, 6.5, 440, ["chicken fried rice"]),
+
+        // --- Vegetable Curries & Sabzis ---
+        tomato_curry: mkFood("Tomato Curry / Tamatar Sabzi (g)", "g", 100, 92, 1.6, 8.5, 2.1, 5.8, 320, ["tomato curry", "tamatar curry", "tamatar sabzi", "tomato sabzi", "tomato gravy"]),
+        bhindi_fry: mkFood("Bhindi Fry / Okra Sabzi (g)", "g", 150, 110, 2.2, 9.5, 3.5, 7.2, 280, ["bhindi fry", "bhindi masala", "bhindi", "okra curry", "okra fry", "ladies finger"]),
+        aloo_gobi: mkFood("Aloo Gobi (g)", "g", 150, 118, 2.6, 14, 2.8, 5.8, 310, ["aloo gobi", "gobi aloo", "gobi curry", "cauliflower curry"]),
+        gobi_manchurian: mkFood("Gobi Manchurian (g)", "g", 150, 185, 3.5, 22, 2.4, 9.2, 540, ["gobi manchurian"]),
+        lauki_curry: mkFood("Lauki / Bottle Gourd Curry (g)", "g", 150, 68, 1.4, 7.2, 1.8, 3.6, 260, ["lauki curry", "lauki sabzi", "lauki", "bottle gourd curry", "sorakaya curry"]),
+        palak_paneer: mkFood("Palak Paneer (g)", "g", 150, 165, 8.5, 6.8, 2.6, 11.8, 360, ["palak paneer", "spinach paneer"]),
+        paneer_butter_masala: mkFood("Paneer Butter Masala (g)", "g", 150, 225, 8.2, 9.5, 1.6, 17.5, 420, ["paneer butter masala", "butter paneer", "paneer curry"]),
+        kadai_paneer: mkFood("Kadai Paneer (g)", "g", 150, 195, 9.0, 8.0, 2.0, 14.2, 390, ["kadai paneer", "karahi paneer"]),
+        matar_paneer: mkFood("Matar Paneer (g)", "g", 150, 175, 8.8, 10.5, 2.8, 11.0, 370, ["matar paneer", "mutter paneer"]),
+        aloo_matar: mkFood("Aloo Matar (g)", "g", 150, 112, 3.2, 14.5, 3.1, 4.6, 300, ["aloo matar", "potato peas curry"]),
+        baingan_bharta: mkFood("Baingan Bharta (g)", "g", 150, 98, 2.0, 9.0, 3.4, 6.0, 290, ["baingan bharta", "brinjal curry", "eggplant curry"]),
+        gutti_vankaya: mkFood("Gutti Vankaya / Stuffed Brinjal (g)", "g", 150, 145, 3.8, 11.0, 3.6, 9.8, 360, ["gutti vankaya", "stuffed brinjal"]),
+        capsicum_curry: mkFood("Capsicum / Shimla Mirch Sabzi (g)", "g", 150, 95, 2.1, 8.2, 2.4, 6.0, 270, ["capsicum curry", "capsicum sabzi", "shimla mirch"]),
+        carrot_beans_poriyal: mkFood("Carrot & Beans Poriyal / Fry (g)", "g", 150, 88, 2.4, 10.2, 3.4, 4.2, 240, ["carrot beans poriyal", "beans poriyal", "beans fry", "carrot beans fry", "carrot curry", "beans curry"]),
+        cabbage_poriyal: mkFood("Cabbage Fry / Poriyal (g)", "g", 150, 76, 1.8, 8.0, 2.6, 4.0, 230, ["cabbage fry", "cabbage poriyal", "cabbage curry"]),
+        spinach_fry: mkFood("Spinach / Palak Stir Fry (g)", "g", 150, 74, 3.4, 5.2, 2.9, 4.4, 240, ["spinach fry", "palak fry", "palak curry", "spinach curry"]),
+        mixed_veg_curry: mkFood("Mixed Vegetable Curry (g)", "g", 150, 105, 2.8, 11.2, 3.0, 5.5, 310, ["mixed veg curry", "mixed vegetable curry", "veg curry", "mix veg"]),
+        potato_curry: mkFood("Potato / Aloo Curry (g)", "g", 150, 128, 2.4, 18.5, 2.2, 5.0, 310, ["potato curry", "aloo curry", "aloo sabzi", "jeera aloo"]),
+        mushroom_masala: mkFood("Mushroom Masala (g)", "g", 150, 112, 3.6, 7.5, 2.2, 7.6, 350, ["mushroom masala", "mushroom curry"]),
+        kadai_veg: mkFood("Veg Kadai (g)", "g", 150, 122, 3.0, 11.0, 3.2, 7.4, 340, ["veg kadai", "kadai veg"]),
+        drumstick_curry: mkFood("Drumstick / Munakkaya Curry (g)", "g", 150, 85, 2.2, 8.5, 2.8, 4.5, 290, ["drumstick curry", "munakkaya curry"]),
+
+        // --- Dals, Sambar & Legumes ---
+        dal_tadka: mkFood("Dal Tadka (g)", "g", 150, 118, 6.2, 14.5, 3.8, 3.8, 280, ["dal tadka", "yellow dal", "toor dal", "pappu", "dal fry", "dal", "lentil curry"]),
+        dal_makhani: mkFood("Dal Makhani (g)", "g", 150, 168, 6.4, 16.5, 4.2, 8.5, 360, ["dal makhani"]),
+        moong_dal: mkFood("Moong Dal Curry (g)", "g", 150, 105, 6.5, 14.0, 3.4, 2.5, 240, ["moong dal", "pesara pappu"]),
+        chana_masala: mkFood("Chana Masala / Chole (g)", "g", 150, 152, 6.8, 20.5, 5.6, 4.8, 360, ["chana masala", "chole", "chhole", "chickpea curry"]),
+        rajma_curry: mkFood("Rajma Masala (g)", "g", 150, 142, 6.5, 19.5, 5.2, 4.2, 340, ["rajma masala", "rajma curry", "rajma", "kidney bean curry"]),
+        sambar: mkFood("Sambar (g)", "g", 200, 72, 3.0, 10.5, 2.6, 2.0, 320, ["sambar", "sambhar"]),
+        rasam: mkFood("Rasam (ml)", "ml", 150, 32, 0.8, 5.2, 0.8, 0.9, 340, ["rasam", "charu"]),
+        palak_dal: mkFood("Palak Dal / Spinach Pappu (g)", "g", 150, 102, 5.8, 12.2, 3.8, 3.2, 260, ["palak dal", "spinach dal", "palakura pappu"]),
+        tomato_dal: mkFood("Tomato Dal / Tomato Pappu (g)", "g", 150, 108, 5.6, 14.2, 3.6, 3.1, 270, ["tomato dal", "tomato pappu"]),
+        black_chana: mkFood("Black Chana Curry (g)", "g", 150, 145, 7.2, 20.0, 6.0, 4.0, 320, ["black chana", "kala chana"]),
+        lobia_curry: mkFood("Lobia / Black-Eyed Pea Curry (g)", "g", 150, 125, 6.0, 17.5, 4.5, 3.5, 290, ["lobia curry", "lobia", "alasandalu"]),
+
+        // --- Eggs, Chicken, Beef & Fish (NO Mutton) ---
+        egg: mkFood("Boiled / Whole Egg", "unit", 2, 72, 6.3, 0.4, 0, 4.8, 71, ["boiled egg", "boiled eggs", "whole egg", "whole eggs", "egg", "eggs", "anda"]),
+        egg_omelette: mkFood("Egg Omelette (2 eggs)", "unit", 1, 185, 13.0, 1.8, 0.4, 14.0, 260, ["egg omelette", "omelette", "omelet"]),
+        egg_bhurji: mkFood("Egg Bhurji (g)", "g", 150, 175, 11.2, 3.5, 0.8, 13.0, 340, ["egg bhurji", "scrambled egg"]),
+        egg_curry: mkFood("Egg Curry (g)", "g", 150, 155, 8.8, 6.2, 1.4, 10.6, 360, ["egg curry", "anda curry"]),
+        chicken_curry: mkFood("Chicken Curry (g)", "g", 150, 175, 17.5, 4.8, 1.0, 9.6, 360, ["chicken curry", "kodi kura"]),
+        butter_chicken: mkFood("Butter Chicken (g)", "g", 150, 215, 15.8, 7.5, 1.2, 13.8, 410, ["butter chicken", "murgh makhani"]),
+        fried_chicken: mkFood("Fried Chicken (g)", "g", 120, 220, 21.0, 6.0, 0.5, 12.0, 310, ["fried chicken", "chicken fry", "chicken"]),
+        chicken_tikka: mkFood("Chicken Tikka / Grilled (g)", "g", 150, 165, 24.0, 3.2, 0.6, 6.2, 380, ["chicken tikka", "tandoori chicken", "grilled chicken"]),
+        chicken_65: mkFood("Chicken 65 (g)", "g", 120, 245, 18.5, 10.5, 0.8, 14.5, 520, ["chicken 65"]),
+        kadai_chicken: mkFood("Kadai Chicken (g)", "g", 150, 188, 18.2, 5.5, 1.2, 10.4, 390, ["kadai chicken"]),
+        beef_curry: mkFood("Beef Curry (g)", "g", 150, 190, 17.0, 4.0, 1.0, 12.0, 280, ["beef curry", "beef fry", "beef masala", "beef"]),
+        beef_roast: mkFood("Beef Roast / Pepper Fry (g)", "g", 150, 225, 21.5, 4.5, 0.8, 13.5, 360, ["beef roast", "beef pepper fry"]),
+        fish_curry: mkFood("Fish Curry (g)", "g", 150, 145, 16.2, 4.2, 0.8, 7.0, 320, ["fish curry", "chepala pulusu"]),
+        fish_fry: mkFood("Fish Fry (g)", "g", 120, 205, 19.5, 5.2, 0.4, 11.8, 340, ["fish fry", "fried fish", "fish"]),
+        prawns_curry: mkFood("Prawns Curry / Masala (g)", "g", 150, 135, 16.5, 4.5, 0.6, 5.5, 380, ["prawns curry", "prawn curry", "prawns fry", "prawns", "shrimp"]),
+
+        // --- Dairy & Nuts / Dry Fruits ---
+        milk: mkFood("Milk (ml)", "ml", 200, 62, 3.2, 4.8, 0, 3.3, 45, ["milk", "cow milk", "whole milk", "glass of milk"]),
+        toned_milk: mkFood("Toned Milk (ml)", "ml", 200, 52, 3.1, 4.8, 0, 2.0, 45, ["toned milk", "low fat milk"]),
+        curd: mkFood("Curd / Dahi (g)", "g", 100, 61, 3.5, 4.7, 0, 3.3, 46, ["curd", "dahi", "yogurt", "plain curd"]),
+        buttermilk: mkFood("Buttermilk / Chaas (ml)", "ml", 250, 30, 1.5, 2.4, 0, 1.4, 140, ["buttermilk", "chaas", "majjiga"]),
+        paneer_raw: mkFood("Fresh Paneer (g)", "g", 100, 265, 18.3, 3.4, 0, 20.8, 22, ["fresh paneer", "raw paneer", "paneer"]),
+        ghee: mkFood("Ghee (g)", "g", 5, 900, 0, 0, 0, 100, 0, ["ghee", "clarified butter"]),
+        almond: mkFood("Almonds (single nut)", "unit", 6, 7, 0.25, 0.25, 0.15, 0.6, 0, ["almond", "almonds", "badam"]),
+        walnut: mkFood("Walnuts (whole nut)", "unit", 2, 26, 0.6, 0.5, 0.3, 2.6, 0, ["walnut", "walnuts", "akhrot"]),
+        dried_fig: mkFood("Dried Fig / Anjeer (single)", "unit", 2, 21, 0.3, 5.4, 0.8, 0.1, 1, ["dried fig", "dried figs", "fig", "figs", "anjeer"]),
+        cashew: mkFood("Cashews / Kaju (single nut)", "unit", 5, 9, 0.3, 0.5, 0.05, 0.7, 0, ["cashew", "cashews", "kaju"]),
+        dates: mkFood("Dates / Khajoor (single)", "unit", 2, 23, 0.2, 6.2, 0.7, 0, 0, ["date", "dates", "khajoor"]),
+        peanuts: mkFood("Roasted Groundnuts / Peanuts (g)", "g", 30, 585, 24.0, 21.0, 8.0, 49.0, 15, ["roasted groundnuts", "groundnuts", "groundnut", "peanuts", "peanut"]),
+        raisins: mkFood("Raisins / Kishmish (g)", "g", 20, 299, 3.1, 79.0, 3.7, 0.5, 11, ["raisins", "kishmish"]),
+
+        // --- Raw Veggies & Fruits ---
+        carrot: mkFood("Carrots (g)", "g", 100, 41, 0.9, 9.6, 2.8, 0.2, 69, ["carrot", "carrots"]),
+        cucumber: mkFood("Cucumber (g)", "g", 100, 15, 0.7, 3.6, 0.5, 0.1, 2, ["cucumber", "cucumbers", "kheera"]),
+        tomato: mkFood("Raw Tomato (g)", "g", 100, 18, 0.9, 3.9, 1.2, 0.2, 5, ["raw tomato", "tomato", "tomatoes"]),
+        papaya: mkFood("Papaya (g)", "g", 150, 43, 0.5, 11.0, 1.7, 0.3, 8, ["papaya", "papayas"]),
+        guava: mkFood("Guava (g)", "g", 150, 68, 2.6, 14.3, 5.4, 1.0, 2, ["guava", "guavas"]),
+        banana: mkFood("Banana (medium)", "unit", 1, 105, 1.3, 27.0, 3.1, 0.4, 1, ["banana", "bananas"]),
+        apple: mkFood("Apple (medium)", "unit", 1, 95, 0.5, 25.0, 4.4, 0.3, 2, ["apple", "apples"]),
+        orange: mkFood("Orange (medium)", "unit", 1, 62, 1.2, 15.4, 3.1, 0.2, 0, ["orange", "oranges"]),
+        watermelon: mkFood("Watermelon (g)", "g", 200, 30, 0.6, 7.6, 0.4, 0.2, 1, ["watermelon"]),
+        pomegranate: mkFood("Pomegranate Seeds (g)", "g", 100, 83, 1.7, 18.7, 4.0, 1.2, 3, ["pomegranate", "anar"]),
+        mango: mkFood("Mango (g)", "g", 150, 60, 0.8, 15.0, 1.6, 0.4, 1, ["mango", "mangoes"]),
+        grapes: mkFood("Grapes (g)", "g", 100, 69, 0.7, 18.1, 0.9, 0.2, 2, ["grapes", "grape"]),
+
+        // --- Indian Snacks & Beverages ---
+        samosa: mkFood("Vegetable Samosa", "unit", 1, 262, 4.0, 24.0, 2.0, 17.0, 420, ["samosa", "samosas"]),
+        mirchi_bajji: mkFood("Mirchi Bajji / Pakora", "unit", 2, 110, 2.8, 12.0, 1.4, 5.8, 190, ["mirchi bajji", "bajji", "pakora", "pakoras"]),
+        roasted_chana: mkFood("Roasted Chana (g)", "g", 40, 369, 20.0, 58.0, 14.0, 5.0, 30, ["roasted chana", "bhuna chana", "futana"]),
+        makhana: mkFood("Roasted Makhana (g)", "g", 30, 347, 9.7, 76.9, 14.5, 0.1, 5, ["makhana", "fox nuts"]),
+        chai: mkFood("Tea / Chai with Milk (ml)", "ml", 150, 48, 1.6, 6.2, 0, 1.8, 22, ["tea", "chai", "milk tea"]),
+        coffee: mkFood("Coffee with Milk (ml)", "ml", 150, 52, 1.8, 6.0, 0, 2.0, 24, ["coffee", "filter coffee"]),
+        black_coffee: mkFood("Black Coffee (ml)", "ml", 200, 2, 0.1, 0, 0, 0, 5, ["black coffee"]),
+        coconut_water: mkFood("Coconut Water (ml)", "ml", 250, 19, 0.7, 3.7, 1.1, 0.2, 105, ["coconut water"])
       };
 
       const SUGGESTION_POOL = [
-        { foodKey: "beef_curry", qty: 150, meal: "lunch" },
-        { foodKey: "cooked_rice", qty: 150, meal: "lunch" },
+        { foodKey: "dal_tadka", qty: 150, meal: "lunch" },
+        { foodKey: "cooked_rice", qty: 200, meal: "lunch" },
         { foodKey: "carrot", qty: 100, meal: "snack" },
-        { foodKey: "guava", qty: 120, meal: "snack" },
-        { foodKey: "fried_chicken", qty: 120, meal: "dinner" },
-        { foodKey: "dal", qty: 150, meal: "dinner" }
+        { foodKey: "guava", qty: 150, meal: "snack" },
+        { foodKey: "chicken_curry", qty: 150, meal: "dinner" },
+        { foodKey: "whole_wheat_roti", qty: 2, meal: "dinner" }
       ];
 
+      // ---- Safe Local Date Utilities (fixes timezone shift bug) ----
+      function formatDateLocal(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
       function formatTodayISO() {
-        const d = new Date();
-        const year = d.getFullYear();
-        const month = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return `${year}-${month}-${day}`;
+        return formatDateLocal(new Date());
+      }
+
+      function isValidISODate(str) {
+        return typeof str === "string" && /^\d{4}-\d{2}-\d{2}$/.test(str);
+      }
+
+      function addDaysToISO(isoStr, deltaDays) {
+        const base = isValidISODate(isoStr) ? isoStr : formatTodayISO();
+        const [y, m, d] = base.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + deltaDays);
+        return formatDateLocal(dt);
       }
 
       function createEmptyDay() {
-        return {
-          breakfast: [],
-          lunch: [],
-          snack: [],
-          dinner: []
-        };
+        return { breakfast: [], lunch: [], snack: [], dinner: [] };
       }
 
       function sanitizeDays(rawDays) {
         const cleanDays = {};
         if (!rawDays || typeof rawDays !== "object") return cleanDays;
         Object.keys(rawDays).forEach((dateKey) => {
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+          if (!isValidISODate(dateKey)) return;
           const src = rawDays[dateKey] || {};
           cleanDays[dateKey] = {
             breakfast: Array.isArray(src.breakfast) ? src.breakfast : [],
@@ -1094,26 +1271,50 @@
         return cleanDays;
       }
 
+      function sanitizeCustomFoods(rawCustom) {
+        const clean = {};
+        if (!rawCustom || typeof rawCustom !== "object") return clean;
+        Object.keys(rawCustom).forEach((k) => {
+          const item = rawCustom[k];
+          if (item && typeof item === "object" && item.name && item.perUnit) {
+            clean[k] = {
+              name: String(item.name),
+              unit: ["g", "ml", "unit"].includes(item.unit) ? item.unit : "g",
+              defaultQty: Number(item.defaultQty) > 0 ? Number(item.defaultQty) : 100,
+              perUnit: {
+                kcal: Number(item.perUnit.kcal) || 0,
+                protein: Number(item.perUnit.protein) || 0,
+                carbs: Number(item.perUnit.carbs) || 0,
+                fiber: Number(item.perUnit.fiber) || 0,
+                fat: Number(item.perUnit.fat) || 0,
+                sodium: Number(item.perUnit.sodium) || 0
+              },
+              aliases: Array.isArray(item.aliases) && item.aliases.length ? item.aliases : [String(item.name).toLowerCase()],
+              isCustom: true
+            };
+          }
+        });
+        return clean;
+      }
+
       function loadState() {
         const today = formatTodayISO();
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === "object" && parsed.days) {
+            if (parsed && typeof parsed === "object") {
               return {
-                selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(parsed.selectedDate || "") ? parsed.selectedDate : today,
-                days: sanitizeDays(parsed.days)
+                selectedDate: isValidISODate(parsed.selectedDate) ? parsed.selectedDate : today,
+                days: sanitizeDays(parsed.days),
+                customFoods: sanitizeCustomFoods(parsed.customFoods)
               };
             }
           }
         } catch (err) {
           console.warn("Storage load fallback:", err);
         }
-        return {
-          selectedDate: today,
-          days: {}
-        };
+        return { selectedDate: today, days: {}, customFoods: {} };
       }
 
       let state = loadState();
@@ -1123,6 +1324,12 @@
       let currentUser = null;
       let cloudUnsubscribe = null;
       let isApplyingRemoteUpdate = false;
+      let activeView = "daily";
+      let selectedModalFoodKey = "tomato_curry";
+
+      function getAllFoods() {
+        return { ...BASE_FOODS, ...(state.customFoods || {}) };
+      }
 
       function saveState() {
         try {
@@ -1132,11 +1339,11 @@
         }
 
         if (db && currentUser && !isApplyingRemoteUpdate) {
-          const cleanDays = sanitizeDays(state.days);
           db.ref(`users/${currentUser.uid}/trackerState`)
             .set({
-              selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(state.selectedDate || "") ? state.selectedDate : formatTodayISO(),
-              days: cleanDays,
+              selectedDate: isValidISODate(state.selectedDate) ? state.selectedDate : formatTodayISO(),
+              days: sanitizeDays(state.days),
+              customFoods: sanitizeCustomFoods(state.customFoods),
               updatedAt: Date.now()
             })
             .catch(() => {
@@ -1147,33 +1354,93 @@
 
       function showStatus(msg) {
         const banner = document.getElementById("statusBanner");
+        if (!banner) return;
         banner.textContent = msg;
         banner.classList.add("show");
         clearTimeout(showStatus._timer);
-        showStatus._timer = setTimeout(() => {
-          banner.classList.remove("show");
-        }, 4200);
+        showStatus._timer = setTimeout(() => banner.classList.remove("show"), 4200);
+      }
+
+      function showAuthError(msg) {
+        clearAuthMessages();
+        const box = document.getElementById("authErrorBox");
+        if (box) {
+          box.textContent = msg;
+          box.classList.add("show");
+        }
+      }
+
+      function showAuthInfo(msg) {
+        clearAuthMessages();
+        const box = document.getElementById("authInfoBox");
+        if (box) {
+          box.textContent = msg;
+          box.classList.add("show");
+        }
+      }
+
+      function clearAuthMessages() {
+        const eBox = document.getElementById("authErrorBox");
+        const iBox = document.getElementById("authInfoBox");
+        if (eBox) { eBox.textContent = ""; eBox.classList.remove("show"); }
+        if (iBox) { iBox.textContent = ""; iBox.classList.remove("show"); }
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function getFriendlyAuthError(err) {
+        const code = err && err.code ? err.code : "";
+        switch (code) {
+          case "auth/invalid-email":
+            return "Please enter a valid email address.";
+          case "auth/missing-password":
+            return "Please enter your password.";
+          case "auth/wrong-password":
+          case "auth/invalid-credential":
+          case "auth/invalid-login-credentials":
+            return "Incorrect email or password. Please double-check and try again.";
+          case "auth/user-not-found":
+            return "No account found with this email. Click Create Account to register.";
+          case "auth/email-already-in-use":
+            return "An account with this email already exists. Try signing in instead.";
+          case "auth/weak-password":
+            return "Password is too weak. Please use at least 6 characters.";
+          case "auth/too-many-requests":
+            return "Too many failed attempts. Please wait a minute or use Forgot password?.";
+          case "auth/popup-closed-by-user":
+            return "Google sign-in popup was closed before completing.";
+          case "auth/cancelled-popup-request":
+            return "Sign-in popup was cancelled. Please try again.";
+          case "auth/operation-not-allowed":
+            return "This sign-in method is not enabled in Firebase Authentication yet.";
+          case "auth/unauthorized-domain":
+            return "This domain is not authorized in Firebase Authentication settings.";
+          case "auth/network-request-failed":
+            return "Network error. Check your internet connection and try again.";
+          default:
+            return (err && err.message) || "Authentication failed. Please try again.";
+        }
       }
 
       function ensureDay(dateStr) {
-        if (!state.days[dateStr]) {
-          state.days[dateStr] = createEmptyDay();
-        }
-        return state.days[dateStr];
+        const key = isValidISODate(dateStr) ? dateStr : formatTodayISO();
+        if (!state.days[key]) state.days[key] = createEmptyDay();
+        return state.days[key];
+      }
+
+      function setAuthButtonsBusy(busy) {
+        ["signInBtn", "signUpBtn", "googleSignInBtn", "forgotPasswordBtn"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.disabled = busy;
+        });
       }
 
       function initFirebaseSync() {
-        const hasConfig = window.firebase &&
-          FIREBASE_CONFIG.apiKey &&
-          FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
-
+        const hasConfig = window.firebase && FIREBASE_CONFIG.apiKey;
         const statusEl = document.getElementById("authStatusText");
-        if (!hasConfig) {
-          if (statusEl) {
-            statusEl.textContent = "Complete FIREBASE_CONFIG to enable cloud sync.";
-          }
-          return;
-        }
+        if (!hasConfig) return;
 
         if (!firebase.apps.length) {
           firebase.initializeApp(FIREBASE_CONFIG);
@@ -1187,80 +1454,79 @@
             cloudUnsubscribe = null;
           }
 
-         const loginGateEl = document.getElementById("loginGate");
+          const loginGateEl = document.getElementById("loginGate");
           const appShellEl = document.getElementById("appShell");
-          const gateStatusEl = document.getElementById("loginGateStatus");
+          const mainNavEl = document.getElementById("mainNav");
           const headerSubEl = document.getElementById("headerSub");
 
           if (!user) {
             currentUser = null;
-            state = { selectedDate: formatTodayISO(), days: {} };
+            state = { selectedDate: formatTodayISO(), days: {}, customFoods: {} };
             localStorage.removeItem(STORAGE_KEY);
             if (loginGateEl) loginGateEl.style.display = "block";
             if (appShellEl) appShellEl.style.display = "none";
-            if (gateStatusEl) gateStatusEl.textContent = "Sign in or create an account to open your nutrition tracker.";
+            if (mainNavEl) mainNavEl.style.display = "none";
             if (headerSubEl) headerSubEl.textContent = "30yo Male Benchmark • Sign In Required (10% Deficit)";
             return;
           }
 
           currentUser = user;
+          clearAuthMessages();
           if (loginGateEl) loginGateEl.style.display = "none";
           if (appShellEl) appShellEl.style.display = "block";
-          statusEl.textContent = `Signed in as ${user.email} — private cloud sync active`;
-          if (headerSubEl) headerSubEl.textContent = `30yo Male Benchmark • Synced (${user.email})`;         
-
-          currentUser = user;
-          signedOutEl.style.display = "none";
-          signedInEl.style.display = "flex";
-          statusEl.textContent = `Signed in as ${user.email} — private cloud sync active`;
-          if (headerSubEl) headerSubEl.textContent = `30yo Male Benchmark • Synced (${user.email})`;
+          if (mainNavEl) mainNavEl.style.display = "flex";
+          const displayId = user.email || user.displayName || "Account";
+          if (statusEl) statusEl.textContent = `Signed in as ${displayId} — private cloud sync active`;
+          if (headerSubEl) headerSubEl.textContent = `30yo Male Benchmark • Synced (${displayId})`;
 
           const userRef = db.ref(`users/${user.uid}/trackerState`);
 
           try {
             const snap = await userRef.get();
             isApplyingRemoteUpdate = true;
-            if (snap.exists() && snap.val() && typeof snap.val().days === "object") {
+            if (snap.exists() && snap.val() && typeof snap.val() === "object") {
               const cloudVal = snap.val();
               const cloudDays = sanitizeDays(cloudVal.days);
+              const cloudCustom = sanitizeCustomFoods(cloudVal.customFoods);
               state = {
-                selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(cloudVal.selectedDate || "")
-                  ? cloudVal.selectedDate
-                  : formatTodayISO(),
-                days: { ...cloudDays, ...sanitizeDays(state.days) }
+                selectedDate: isValidISODate(cloudVal.selectedDate) ? cloudVal.selectedDate : formatTodayISO(),
+                days: { ...cloudDays, ...sanitizeDays(state.days) },
+                customFoods: { ...cloudCustom, ...sanitizeCustomFoods(state.customFoods) }
               };
             } else {
               state = {
                 selectedDate: formatTodayISO(),
-                days: sanitizeDays(state.days)
+                days: sanitizeDays(state.days),
+                customFoods: sanitizeCustomFoods(state.customFoods)
               };
             }
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             await userRef.set({
               selectedDate: state.selectedDate,
               days: state.days,
+              customFoods: state.customFoods,
               updatedAt: Date.now()
             });
             isApplyingRemoteUpdate = false;
-            renderDailyView();
+            renderCurrentView();
           } catch (err) {
             isApplyingRemoteUpdate = false;
-            showStatus("Signed in, but could not load cloud history yet. Check connection or rules.");
+            showStatus("Signed in, but could not load cloud history yet. Check connection or DB rules.");
+            renderCurrentView();
           }
 
           const onValueCb = (snapshot) => {
             if (!snapshot.exists() || !currentUser) return;
             const remote = snapshot.val();
-            if (remote && typeof remote.days === "object") {
+            if (remote && typeof remote === "object") {
               isApplyingRemoteUpdate = true;
               state = {
-                selectedDate: /^\d{4}-\d{2}-\d{2}$/.test(remote.selectedDate || "")
-                  ? remote.selectedDate
-                  : state.selectedDate,
-                days: sanitizeDays(remote.days)
+                selectedDate: isValidISODate(remote.selectedDate) ? remote.selectedDate : state.selectedDate,
+                days: sanitizeDays(remote.days),
+                customFoods: sanitizeCustomFoods(remote.customFoods)
               };
               localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-              renderDailyView();
+              renderCurrentView();
               isApplyingRemoteUpdate = false;
             }
           };
@@ -1271,10 +1537,9 @@
       }
 
       function calcEntryNutrition(entry) {
-        const food = FOODS[entry.foodKey];
-        if (!food) {
-          return { kcal: 0, protein: 0, carbs: 0, fiber: 0, fat: 0, sodium: 0 };
-        }
+        const foods = getAllFoods();
+        const food = foods[entry.foodKey];
+        if (!food) return { kcal: 0, protein: 0, carbs: 0, fiber: 0, fat: 0, sodium: 0 };
         const q = Number(entry.qty) || 0;
         return {
           kcal: (food.perUnit.kcal || 0) * q,
@@ -1307,20 +1572,23 @@
 
       function detectMealFromPhrase(text) {
         const lower = text.toLowerCase();
-        if (/\b(morning|breakfast|herbalife)\b/.test(lower)) return "breakfast";
+        if (/\b(morning|breakfast|tiffin)\b/.test(lower)) return "breakfast";
         if (/\b(lunch|afternoon|midday)\b/.test(lower)) return "lunch";
-        if (/\b(snack|snacks|evening|5\s*pm|5pm)\b/.test(lower)) return "snack";
-        if (/\b(dinner|night|tonight)\b/.test(lower)) return "dinner";
+        if (/\b(snack|snacks|evening|5\s*pm|5pm|tea\s*time)\b/.test(lower)) return "snack";
+        if (/\b(dinner|night|tonight|supper)\b/.test(lower)) return "dinner";
         return null;
       }
 
+      // Improved Natural-Language Parser supporting parentheses like "tomato curry (100g)"
       function parseNaturalLanguage(rawText, overrideMeal) {
+        const foods = getAllFoods();
         const cleaned = rawText
-          .replace(/^(for\s+(in\s+)?(the\s+)?(morning|breakfast|lunch|snack|snacks\s*time|dinner)\s*[:,]?\s*)/i, "")
-          .replace(/\b(i\s+had|i\s+took|i\s+ate|i\s+would\s+also\s+add\s+if\s+i\s+had|dry\s+fruits\s+like|a\s+glass\s+of|in\s+grams?)\b/gi, " ");
+          .replace(/^(for\s+(in\s+)?(the\s+)?(morning|breakfast|lunch|snack|snacks\s*time|evening|dinner)\s*[:,]?\s*)/i, "")
+          .replace(/\b(i\s+had|i\s+took|i\s+ate|i\s+have\s+taken|taken\s+for\s+(?:breakfast|lunch|snack|dinner)|had\s+for\s+(?:breakfast|lunch|snack|dinner)|a\s+glass\s+of|dry\s+fruits\s+like)\b/gi, " ")
+          .replace(/[()]/g, " ");
 
         const chunks = cleaned
-          .split(/,|;|\band\b|\+|\bor\b/gi)
+          .split(/,|;|\band\b|\+|\n/gi)
           .map((s) => s.trim())
           .filter(Boolean);
 
@@ -1329,14 +1597,17 @@
           : (detectMealFromPhrase(rawText) || "breakfast");
 
         const aliasPairs = [];
-        Object.keys(FOODS).forEach((foodKey) => {
-          FOODS[foodKey].aliases.forEach((alias) => {
-            aliasPairs.push({ foodKey, alias: alias.toLowerCase() });
+        Object.keys(foods).forEach((foodKey) => {
+          const list = foods[foodKey].aliases || [foods[foodKey].name.toLowerCase()];
+          list.forEach((alias) => {
+            if (alias) aliasPairs.push({ foodKey, alias: String(alias).toLowerCase() });
           });
         });
+        // Longest aliases match first ("white cooked rice" before "rice", "tomato curry" before "tomato")
         aliasPairs.sort((a, b) => b.alias.length - a.alias.length);
 
         const results = [];
+        const unmatched = [];
 
         chunks.forEach((chunk) => {
           const lowerChunk = chunk.toLowerCase();
@@ -1351,19 +1622,16 @@
             }
           }
 
-          if (!matchedKey) return;
+          if (!matchedKey) {
+            if (chunk.length >= 2) unmatched.push(chunk);
+            return;
+          }
 
-          const food = FOODS[matchedKey];
+          const food = foods[matchedKey];
           let qty = food.defaultQty;
-
-          if (matchedKey === "herbalife_60g_stack") {
-            const gramMatch = lowerChunk.match(/(\d+(?:\.\d+)?)\s*g\b/);
-            qty = gramMatch ? Number(gramMatch[1]) : 60;
-          } else {
-            const numMatch = lowerChunk.match(/(\d+(?:\.\d+)?)\s*(g|grams?|ml|rotis?|chapatis?|eggs?|figs?|almonds?|walnuts?)?\b/i);
-            if (numMatch) {
-              qty = Number(numMatch[1]);
-            }
+          const numMatch = lowerChunk.match(/(\d+(?:\.\d+)?)\s*(g|grams?|gm|gms|ml|rotis?|chapatis?|eggs?|figs?|almonds?|walnuts?|idlis?|dosas?|bananas?|apples?|oranges?)?\b/i);
+          if (numMatch) {
+            qty = Number(numMatch[1]);
           }
 
           const chunkMeal = overrideMeal && overrideMeal !== "auto"
@@ -1378,16 +1646,17 @@
           });
         });
 
-        return results;
+        return { items: results, unmatched };
       }
 
-      function renderParsedPreview(items) {
+      function renderParsedPreview(items, unmatched) {
         pendingParsedItems = items;
         const box = document.getElementById("parsedPreviewBox");
         const chipsEl = document.getElementById("parsedChips");
-        const summaryEl = document.getElementById("parsedSummaryText");
+        const unmatchedEl = document.getElementById("unmatchedNote");
+        const foods = getAllFoods();
 
-        if (!items.length) {
+        if (!items.length && (!unmatched || !unmatched.length)) {
           box.style.display = "none";
           return;
         }
@@ -1396,12 +1665,26 @@
         chipsEl.innerHTML = "";
 
         items.forEach((item, idx) => {
-          const food = FOODS[item.foodKey];
+          const food = foods[item.foodKey];
+          if (!food) return;
           const chip = document.createElement("div");
           chip.className = "chip";
 
           const label = document.createElement("span");
-          label.textContent = `${food.name} (${MEAL_LABELS[item.meal]}):`;
+          label.style.fontWeight = "600";
+          label.textContent = food.name;
+
+          const mealSel = document.createElement("select");
+          ["breakfast", "lunch", "snack", "dinner"].forEach((m) => {
+            const opt = document.createElement("option");
+            opt.value = m;
+            opt.textContent = MEAL_LABELS[m];
+            if (m === item.meal) opt.selected = true;
+            mealSel.appendChild(opt);
+          });
+          mealSel.addEventListener("change", () => {
+            pendingParsedItems[idx].meal = mealSel.value;
+          });
 
           const input = document.createElement("input");
           input.type = "number";
@@ -1420,19 +1703,27 @@
           const removeBtn = document.createElement("button");
           removeBtn.type = "button";
           removeBtn.className = "mini-btn danger";
-          removeBtn.textContent = "x";
+          removeBtn.textContent = "×";
           removeBtn.setAttribute("aria-label", `Remove ${food.name}`);
           removeBtn.addEventListener("click", () => {
             pendingParsedItems.splice(idx, 1);
-            renderParsedPreview(pendingParsedItems);
+            renderParsedPreview(pendingParsedItems, unmatched);
           });
 
           chip.appendChild(label);
+          chip.appendChild(mealSel);
           chip.appendChild(input);
           chip.appendChild(unitSpan);
           chip.appendChild(removeBtn);
           chipsEl.appendChild(chip);
         });
+
+        if (unmatched && unmatched.length) {
+          unmatchedEl.style.display = "block";
+          unmatchedEl.textContent = `Not recognized yet: ${unmatched.join(", ")} — you can save them anytime using "+ Add Custom Dish".`;
+        } else {
+          unmatchedEl.style.display = "none";
+        }
 
         updateParsedSummary();
       }
@@ -1445,16 +1736,25 @@
           acc.protein += n.protein;
           return acc;
         }, { kcal: 0, protein: 0 });
-        summaryEl.textContent = `${pendingParsedItems.length} item(s) ready to review • ~${Math.round(totals.kcal)} kcal, ${totals.protein.toFixed(1)}g protein`;
+        summaryEl.textContent = `${pendingParsedItems.length} item(s) ready • ~${Math.round(totals.kcal)} kcal, ${totals.protein.toFixed(1)}g protein`;
+      }
+
+      function renderCurrentView() {
+        if (activeView === "daily") renderDailyView();
+        if (activeView === "weekly") renderWeeklyView();
+        if (activeView === "monthly") renderMonthlyView();
+        if (activeView === "data") renderCustomDishesList();
       }
 
       function renderDailyView() {
-        const dateStr = state.selectedDate || formatTodayISO();
+        const dateStr = isValidISODate(state.selectedDate) ? state.selectedDate : formatTodayISO();
         state.selectedDate = dateStr;
-        document.getElementById("datePicker").value = dateStr;
+        const dp = document.getElementById("datePicker");
+        if (dp) dp.value = dateStr;
 
         const dayObj = ensureDay(dateStr);
         const totals = sumDayNutrition(dayObj);
+        const foods = getAllFoods();
 
         document.getElementById("scoreSummaryLine").textContent =
           `${Math.round(totals.kcal).toLocaleString()} / ${TARGETS_90.kcal.toLocaleString()} kcal • ${totals.protein.toFixed(1)}g / ${TARGETS_90.protein}g Protein`;
@@ -1505,48 +1805,21 @@
           cardsGrid.appendChild(card);
         });
 
-        const microTotals = {};
-        Object.keys(MICRO_TARGETS_90).forEach((k) => { microTotals[k] = 0; });
-
-        ["breakfast", "lunch", "snack", "dinner"].forEach((slot) => {
-          (dayObj[slot] || []).forEach((entry) => {
-            const qty = Number(entry.qty) || 0;
-            if (qty <= 0) return;
-
-            if (entry.foodKey === "herbalife_60g_stack") {
-              const factor = qty / 60;
-              Object.keys(HERBALIFE_60G_MICROS).forEach((k) => {
-                microTotals[k] += HERBALIFE_60G_MICROS[k] * factor;
-              });
-            }
-
-            const food = FOODS[entry.foodKey];
-            if (food && food.micros) {
-              Object.keys(food.micros).forEach((k) => {
-                if (Object.prototype.hasOwnProperty.call(microTotals, k)) {
-                  microTotals[k] += (food.micros[k] || 0) * qty;
-                }
-              });
-            }
-          });
-        });
-
+        // Micronutrients panel
         const microGrid = document.getElementById("microCardsGrid");
         if (microGrid) {
           microGrid.innerHTML = "";
           Object.keys(MICRO_TARGETS_90).forEach((k) => {
             const cfg = MICRO_TARGETS_90[k];
-            const val = microTotals[k] || 0;
-            const pct = Math.round((val / cfg.target) * 100);
             const card = document.createElement("div");
             card.className = "metric-card";
             card.innerHTML = `
               <div class="metric-top">
                 <span class="metric-name">${cfg.label}</span>
-                <span class="pill ${pct >= 85 ? "ok" : "warn"}">${pct}%</span>
+                <span class="pill warn">0%</span>
               </div>
-              <div class="metric-val">${val.toFixed(1)} <span class="muted">/ ${cfg.target} ${cfg.unit}</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, pct))}%"></div></div>
+              <div class="metric-val">0.0 <span class="muted">/ ${cfg.target} ${cfg.unit}</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
             `;
             microGrid.appendChild(card);
           });
@@ -1572,7 +1845,7 @@
             box.appendChild(empty);
           } else {
             items.forEach((entry, idx) => {
-              const food = FOODS[entry.foodKey] || { name: entry.foodKey, unit: "" };
+              const food = foods[entry.foodKey] || { name: entry.foodKey, unit: "" };
               const n = calcEntryNutrition(entry);
               const row = document.createElement("div");
               row.className = "entry-row";
@@ -1603,14 +1876,11 @@
       function renderWeeklyView() {
         const tbody = document.getElementById("weeklyTableBody");
         tbody.innerHTML = "";
-        const baseDate = new Date(`${state.selectedDate}T00:00:00`);
+        const anchor = isValidISODate(state.selectedDate) ? state.selectedDate : formatTodayISO();
 
         for (let i = 6; i >= 0; i--) {
-          const d = new Date(baseDate);
-          d.setDate(baseDate.getDate() - i);
-          const iso = d.toISOString().slice(0, 10);
+          const iso = addDaysToISO(anchor, -i);
           const t = sumDayNutrition(ensureDay(iso));
-
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>${iso}</td>
@@ -1627,14 +1897,12 @@
       function renderMonthlyView() {
         const tbody = document.getElementById("monthlyTableBody");
         tbody.innerHTML = "";
-        const baseDate = new Date(`${state.selectedDate}T00:00:00`);
+        const anchor = isValidISODate(state.selectedDate) ? state.selectedDate : formatTodayISO();
         const agg = { kcal: 0, protein: 0, carbs: 0, fiber: 0, fat: 0, sodium: 0 };
         let loggedDays = 0;
 
         for (let i = 29; i >= 0; i--) {
-          const d = new Date(baseDate);
-          d.setDate(baseDate.getDate() - i);
-          const iso = d.toISOString().slice(0, 10);
+          const iso = addDaysToISO(anchor, -i);
           const t = sumDayNutrition(ensureDay(iso));
           if (t.count > 0) loggedDays += 1;
           agg.kcal += t.kcal;
@@ -1646,7 +1914,7 @@
         }
 
         document.getElementById("monthlySummaryText").textContent =
-          `30-day window ending ${state.selectedDate} (${loggedDays} active day(s) with entries).`;
+          `30-day window ending ${anchor} (${loggedDays} active day(s) with entries).`;
 
         const rows = [
           { name: "Calories", avg: (agg.kcal / 30).toFixed(0), tgt: TARGETS_90.kcal, unit: "kcal" },
@@ -1670,11 +1938,106 @@
         });
       }
 
+      function renderCustomDishesList() {
+        const container = document.getElementById("customDishesList");
+        if (!container) return;
+        const custom = state.customFoods || {};
+        const keys = Object.keys(custom);
+        if (!keys.length) {
+          container.innerHTML = `<p class="muted" style="margin:0;">No custom dishes saved yet. Click "+ Add Custom Dish" on the Daily Planner to add one.</p>`;
+          return;
+        }
+        container.innerHTML = "";
+        keys.forEach((k) => {
+          const f = custom[k];
+          const row = document.createElement("div");
+          row.className = "entry-row";
+          const factor = f.defaultQty;
+          const kcal = Math.round((f.perUnit.kcal || 0) * factor);
+          const prot = ((f.perUnit.protein || 0) * factor).toFixed(1);
+          const info = document.createElement("span");
+          info.textContent = `${f.name} — ${factor} ${f.unit} (${kcal} kcal, ${prot}g P)`;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "mini-btn danger";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => {
+            delete state.customFoods[k];
+            saveState();
+            renderCustomDishesList();
+            showStatus(`Deleted custom dish "${f.name}".`);
+          });
+
+          row.appendChild(info);
+          row.appendChild(delBtn);
+          container.appendChild(row);
+        });
+      }
+
+      function renderModalSearchResults(query) {
+        const foods = getAllFoods();
+        const keys = Object.keys(foods);
+        document.getElementById("catalogCountLabel").textContent = String(keys.length);
+        const q = (query || "").trim().toLowerCase();
+
+        const matches = keys.filter((k) => {
+          if (!q) return true;
+          const f = foods[k];
+          if (f.name.toLowerCase().includes(q)) return true;
+          return (f.aliases || []).some((a) => String(a).toLowerCase().includes(q));
+        }).slice(0, 40);
+
+        const listEl = document.getElementById("modalSearchResults");
+        listEl.innerHTML = "";
+
+        if (!matches.length) {
+          listEl.innerHTML = `<div class="muted" style="padding:10px;">No dish found. Try another keyword or use "+ Add Custom Dish".</div>`;
+          return;
+        }
+
+        matches.forEach((k) => {
+          const f = foods[k];
+          const div = document.createElement("div");
+          div.className = "search-item" + (k === selectedModalFoodKey ? " selected" : "");
+          const left = document.createElement("span");
+          left.textContent = f.name;
+          if (f.isCustom) {
+            const tag = document.createElement("span");
+            tag.className = "custom-dish-tag";
+            tag.textContent = "Custom";
+            left.appendChild(tag);
+          }
+          const right = document.createElement("span");
+          right.className = "muted";
+          right.textContent = `${Math.round(f.perUnit.kcal * f.defaultQty)} kcal / ${f.defaultQty}${f.unit}`;
+          div.appendChild(left);
+          div.appendChild(right);
+
+          div.addEventListener("click", () => {
+            selectModalFood(k);
+            renderModalSearchResults(document.getElementById("modalFoodSearch").value);
+          });
+          listEl.appendChild(div);
+        });
+      }
+
+      function selectModalFood(key) {
+        const foods = getAllFoods();
+        const f = foods[key];
+        if (!f) return;
+        selectedModalFoodKey = key;
+        document.getElementById("modalSelectedFoodLabel").value = f.name;
+        document.getElementById("modalQtyLabel").textContent = `Quantity (${f.unit})`;
+        document.getElementById("modalQtyInput").value = f.defaultQty;
+      }
+
       function suggestRemainingMeals() {
         const dayObj = ensureDay(state.selectedDate);
         const totals = sumDayNutrition(dayObj);
         const remKcal = Math.max(0, TARGETS_90.kcal - totals.kcal);
         const remProtein = Math.max(0, TARGETS_90.protein - totals.protein);
+        const foods = getAllFoods();
 
         const picks = [];
         let runningKcal = 0;
@@ -1694,15 +2057,13 @@
           <strong>Suggested Additions for ${state.selectedDate}</strong>
           <p class="muted" style="margin:4px 0 8px;">Remaining vs. 90% target: ~${Math.round(remKcal)} kcal, ${remProtein.toFixed(1)}g protein.</p>
           <ul style="margin:0 0 10px 18px; padding:0;">
-            ${picks.map((p) => `<li><strong>${MEAL_LABELS[p.meal]}:</strong> ${FOODS[p.foodKey].name} — ${p.qty} ${FOODS[p.foodKey].unit} (${p.kcal} kcal, ${p.protein}g P)</li>`).join("")}
+            ${picks.map((p) => `<li><strong>${MEAL_LABELS[p.meal]}:</strong> ${foods[p.foodKey].name} — ${p.qty} ${foods[p.foodKey].unit} (${p.kcal} kcal, ${p.protein}g P)</li>`).join("")}
           </ul>
           <button type="button" class="primary mini-btn" id="applySuggestionsBtn">Add Suggested Items</button>
         `;
 
         document.getElementById("applySuggestionsBtn").addEventListener("click", () => {
-          picks.forEach((p) => {
-            dayObj[p.meal].push({ foodKey: p.foodKey, qty: p.qty });
-          });
+          picks.forEach((p) => dayObj[p.meal].push({ foodKey: p.foodKey, qty: p.qty }));
           saveState();
           renderDailyView();
           box.style.display = "none";
@@ -1710,95 +2071,41 @@
         });
       }
 
-      // Navigation
+      // ---- Navigation ----
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const view = btn.getAttribute("data-view");
+          activeView = btn.getAttribute("data-view");
           document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           document.querySelectorAll(".view-section").forEach((sec) => {
-            sec.style.display = sec.id === `view-${view}` ? "block" : "none";
+            sec.style.display = sec.id === `view-${activeView}` ? "block" : "none";
           });
-          if (view === "daily") renderDailyView();
-          if (view === "weekly") renderWeeklyView();
-          if (view === "monthly") renderMonthlyView();
+          renderCurrentView();
         });
       });
 
-      // Auth controls
-      // Auth helpers & validation
-      function showAuthError(msg) {
-        const box = document.getElementById("authErrorBox");
-        if (!box) return showStatus(msg);
-        box.textContent = msg;
-        box.classList.add("show");
-      }
+      // ---- Auth Listeners ----
+      document.getElementById("togglePasswordBtn").addEventListener("click", () => {
+        const passInput = document.getElementById("authPasswordInput");
+        const eyeOpen = document.getElementById("eyeOpenIcon");
+        const eyeOff = document.getElementById("eyeOffIcon");
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        eyeOpen.style.display = isHidden ? "none" : "block";
+        eyeOff.style.display = isHidden ? "block" : "none";
+      });
 
-      function clearAuthError() {
-        const box = document.getElementById("authErrorBox");
-        if (box) {
-          box.textContent = "";
-          box.classList.remove("show");
-        }
-      }
-
-      function isValidEmail(email) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      }
-
-      function getFriendlyAuthError(err) {
-        const code = err && err.code ? err.code : "";
-        switch (code) {
-          case "auth/invalid-email":
-            return "Please enter a valid email address.";
-          case "auth/missing-password":
-            return "Please enter your password.";
-          case "auth/wrong-password":
-          case "auth/invalid-credential":
-          case "auth/invalid-login-credentials":
-            return "Incorrect email or password. Please try again.";
-          case "auth/user-not-found":
-            return "No account found with this email. Click Create Account to register.";
-          case "auth/email-already-in-use":
-            return "An account with this email already exists. Try signing in instead.";
-          case "auth/weak-password":
-            return "Password is too weak. Use at least 6 characters.";
-          case "auth/too-many-requests":
-            return "Too many failed attempts. Please wait a minute or reset your password.";
-          case "auth/popup-closed-by-user":
-            return "Google sign-in popup was closed before completing.";
-          case "auth/network-request-failed":
-            return "Network error. Check your internet connection and try again.";
-          default:
-            return (err && err.message) || "Authentication failed. Please try again.";
-        }
-      }
-
-      // Show / Hide password
-      const togglePasswordBtn = document.getElementById("togglePasswordBtn");
-      if (togglePasswordBtn) {
-        togglePasswordBtn.addEventListener("click", () => {
-          const passInput = document.getElementById("authPasswordInput");
-          const isHidden = passInput.type === "password";
-          passInput.type = isHidden ? "text" : "password";
-          togglePasswordBtn.textContent = isHidden ? "Hide" : "Show";
-        });
-      }
-
-      // Clear error message as user types
       ["authEmailInput", "authPasswordInput"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener("input", clearAuthError);
+        if (el) el.addEventListener("input", clearAuthMessages);
       });
 
-      // Press Enter in password box to sign in
       document.getElementById("authPasswordInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") document.getElementById("signInBtn").click();
       });
 
-      // Create Account
       document.getElementById("signUpBtn").addEventListener("click", async () => {
-        clearAuthError();
+        clearAuthMessages();
         if (!auth) return showAuthError("Firebase is not initialized yet.");
         const email = document.getElementById("authEmailInput").value.trim();
         const pass = document.getElementById("authPasswordInput").value;
@@ -1807,18 +2114,20 @@
         if (!pass) return showAuthError("Please enter a password.");
         if (pass.length < 6) return showAuthError("Password must be at least 6 characters long.");
 
+        setAuthButtonsBusy(true);
         try {
           await auth.createUserWithEmailAndPassword(email, pass);
           document.getElementById("authPasswordInput").value = "";
           showStatus("Account created and signed in.");
         } catch (err) {
           showAuthError(getFriendlyAuthError(err));
+        } finally {
+          setAuthButtonsBusy(false);
         }
       });
 
-      // Sign In
       document.getElementById("signInBtn").addEventListener("click", async () => {
-        clearAuthError();
+        clearAuthMessages();
         if (!auth) return showAuthError("Firebase is not initialized yet.");
         const email = document.getElementById("authEmailInput").value.trim();
         const pass = document.getElementById("authPasswordInput").value;
@@ -1826,51 +2135,56 @@
         if (!isValidEmail(email)) return showAuthError("Please enter a valid email address.");
         if (!pass) return showAuthError("Please enter your password.");
 
+        setAuthButtonsBusy(true);
         try {
           await auth.signInWithEmailAndPassword(email, pass);
           document.getElementById("authPasswordInput").value = "";
           showStatus("Signed in and synced your history.");
         } catch (err) {
           showAuthError(getFriendlyAuthError(err));
+        } finally {
+          setAuthButtonsBusy(false);
         }
       });
 
-      // Forgot Password
       document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
-        clearAuthError();
+        clearAuthMessages();
         if (!auth) return showAuthError("Firebase is not initialized yet.");
         const email = document.getElementById("authEmailInput").value.trim();
         if (!email || !isValidEmail(email)) {
-          return showAuthError("Enter your valid email address first, then click Forgot password?.");
+          return showAuthError("Enter your valid email address above first, then click Forgot password?.");
         }
+        setAuthButtonsBusy(true);
         try {
           await auth.sendPasswordResetEmail(email);
-          const gateStatusEl = document.getElementById("loginGateStatus");
-          if (gateStatusEl) gateStatusEl.textContent = "Password reset link sent! Check your email inbox (and spam folder).";
+          showAuthInfo("Password reset link sent! Check your email inbox (and spam folder).");
         } catch (err) {
           showAuthError(getFriendlyAuthError(err));
+        } finally {
+          setAuthButtonsBusy(false);
         }
       });
 
-      // Google Sign-In
       document.getElementById("googleSignInBtn").addEventListener("click", async () => {
-        clearAuthError();
+        clearAuthMessages();
         if (!auth) return showAuthError("Firebase is not initialized yet.");
         const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        setAuthButtonsBusy(true);
         try {
           await auth.signInWithPopup(provider);
           showStatus("Signed in with Google.");
         } catch (err) {
           showAuthError(getFriendlyAuthError(err));
+        } finally {
+          setAuthButtonsBusy(false);
         }
       });
 
-      // Sign Out
       document.getElementById("signOutBtn").addEventListener("click", async () => {
         if (!auth) return;
         await auth.signOut();
-        clearAuthError();
-        showStatus("Signed out.");
+        clearAuthMessages();
       });
 
       document.getElementById("syncNowBtn").addEventListener("click", () => {
@@ -1879,47 +2193,43 @@
         showStatus("Synced current entries to your private cloud space.");
       });
 
-      // Date controls
+      // ---- Date Controls (local timezone-safe) ----
       document.getElementById("datePicker").addEventListener("change", (e) => {
-        if (e.target.value) {
+        if (isValidISODate(e.target.value)) {
           state.selectedDate = e.target.value;
           saveState();
-          renderDailyView();
+          renderCurrentView();
         }
       });
 
       document.getElementById("prevDayBtn").addEventListener("click", () => {
-        const d = new Date(`${state.selectedDate}T00:00:00`);
-        d.setDate(d.getDate() - 1);
-        state.selectedDate = d.toISOString().slice(0, 10);
+        state.selectedDate = addDaysToISO(state.selectedDate, -1);
         saveState();
-        renderDailyView();
+        renderCurrentView();
       });
 
       document.getElementById("nextDayBtn").addEventListener("click", () => {
-        const d = new Date(`${state.selectedDate}T00:00:00`);
-        d.setDate(d.getDate() + 1);
-        state.selectedDate = d.toISOString().slice(0, 10);
+        state.selectedDate = addDaysToISO(state.selectedDate, 1);
         saveState();
-        renderDailyView();
+        renderCurrentView();
       });
 
       document.getElementById("todayBtn").addEventListener("click", () => {
         state.selectedDate = formatTodayISO();
         saveState();
-        renderDailyView();
+        renderCurrentView();
       });
 
       document.getElementById("clearDayBtn").addEventListener("click", () => {
         state.days[state.selectedDate] = createEmptyDay();
         saveState();
-        renderDailyView();
+        renderCurrentView();
         showStatus(`Cleared entries for ${state.selectedDate}.`);
       });
 
       document.getElementById("suggestBtn").addEventListener("click", suggestRemainingMeals);
 
-      // Quick text parser actions
+      // ---- Quick Text Parser ----
       document.getElementById("parseTextBtn").addEventListener("click", () => {
         const raw = document.getElementById("quickTextInput").value.trim();
         const mealMode = document.getElementById("parserMealSelect").value;
@@ -1927,62 +2237,53 @@
           showStatus("Enter a meal description first to parse.");
           return;
         }
-        const items = parseNaturalLanguage(raw, mealMode);
-        if (!items.length) {
-          showStatus("No recognized food items found. Try words like rotis, almonds, walnuts, figs, milk, herbalife 60g stack, rice, or curry.");
+        const { items, unmatched } = parseNaturalLanguage(raw, mealMode);
+        if (!items.length && !unmatched.length) {
+          showStatus("No recognized food items found. Try dish names like tomato curry, white cooked rice, eggs, roti, dal, or add a custom dish.");
           return;
         }
-        renderParsedPreview(items);
+        renderParsedPreview(items, unmatched);
       });
 
       document.getElementById("clearParserBtn").addEventListener("click", () => {
         document.getElementById("quickTextInput").value = "";
         pendingParsedItems = [];
-        renderParsedPreview([]);
+        renderParsedPreview([], []);
       });
 
       document.getElementById("cancelParsedBtn").addEventListener("click", () => {
         pendingParsedItems = [];
-        renderParsedPreview([]);
+        renderParsedPreview([], []);
       });
 
       document.getElementById("commitParsedBtn").addEventListener("click", () => {
         if (!pendingParsedItems.length) return;
         const dayObj = ensureDay(state.selectedDate);
+        const foods = getAllFoods();
         let addedCount = 0;
         pendingParsedItems.forEach((item) => {
-          if (item.qty > 0 && FOODS[item.foodKey]) {
+          if (item.qty > 0 && foods[item.foodKey]) {
             dayObj[item.meal].push({ foodKey: item.foodKey, qty: item.qty });
             addedCount += 1;
           }
         });
         saveState();
         pendingParsedItems = [];
-        renderParsedPreview([]);
+        renderParsedPreview([], []);
         document.getElementById("quickTextInput").value = "";
         renderDailyView();
-        showStatus(`Added ${addedCount} reviewed item(s) to ${state.selectedDate}.`);
+        showStatus(`Added ${addedCount} item(s) to ${state.selectedDate}.`);
       });
 
-      // Manual modal setup
-      const foodSelect = document.getElementById("modalFoodSelect");
-      Object.keys(FOODS).forEach((key) => {
-        const opt = document.createElement("option");
-        opt.value = key;
-        opt.textContent = FOODS[key].name;
-        foodSelect.appendChild(opt);
+      // ---- Manual Log Modal (searchable) ----
+      document.getElementById("modalFoodSearch").addEventListener("input", (e) => {
+        renderModalSearchResults(e.target.value);
       });
-
-      function syncModalQtyDefault() {
-        const f = FOODS[foodSelect.value];
-        document.getElementById("modalQtyLabel").textContent = `Quantity (${f.unit})`;
-        document.getElementById("modalQtyInput").value = f.defaultQty;
-      }
-
-      foodSelect.addEventListener("change", syncModalQtyDefault);
 
       document.getElementById("openLogModalBtn").addEventListener("click", () => {
-        syncModalQtyDefault();
+        document.getElementById("modalFoodSearch").value = "";
+        selectModalFood(selectedModalFoodKey);
+        renderModalSearchResults("");
         document.getElementById("logModal").classList.add("open");
       });
 
@@ -1992,18 +2293,75 @@
 
       document.getElementById("saveModalFoodBtn").addEventListener("click", () => {
         const meal = document.getElementById("modalMealSelect").value;
-        const foodKey = foodSelect.value;
         const qty = Number(document.getElementById("modalQtyInput").value);
-        if (!qty || qty <= 0) return;
+        const foods = getAllFoods();
+        if (!qty || qty <= 0 || !foods[selectedModalFoodKey]) return;
         const dayObj = ensureDay(state.selectedDate);
-        dayObj[meal].push({ foodKey, qty });
+        dayObj[meal].push({ foodKey: selectedModalFoodKey, qty });
         saveState();
         renderDailyView();
         document.getElementById("logModal").classList.remove("open");
-        showStatus(`Logged ${FOODS[foodKey].name} to ${MEAL_LABELS[meal]}.`);
+        showStatus(`Logged ${foods[selectedModalFoodKey].name} to ${MEAL_LABELS[meal]}.`);
       });
 
-      // Backup, Restore & CSV
+      // ---- Custom Dish Modal ----
+      document.getElementById("openCustomDishBtn").addEventListener("click", () => {
+        document.getElementById("customDishModal").classList.add("open");
+      });
+
+      document.getElementById("closeCustomDishBtn").addEventListener("click", () => {
+        document.getElementById("customDishModal").classList.remove("open");
+      });
+
+      document.getElementById("saveCustomDishBtn").addEventListener("click", () => {
+        const name = document.getElementById("cdName").value.trim();
+        const unit = document.getElementById("cdUnit").value;
+        const serving = Number(document.getElementById("cdServing").value);
+        const kcal = Number(document.getElementById("cdKcal").value) || 0;
+        if (!name || !serving || serving <= 0) {
+          return showStatus("Enter a valid dish name and serving size greater than 0.");
+        }
+        const protein = Number(document.getElementById("cdProtein").value) || 0;
+        const carbs = Number(document.getElementById("cdCarbs").value) || 0;
+        const fiber = Number(document.getElementById("cdFiber").value) || 0;
+        const fat = Number(document.getElementById("cdFat").value) || 0;
+        const sodium = Number(document.getElementById("cdSodium").value) || 0;
+        const rawAliases = document.getElementById("cdAliases").value;
+
+        const aliases = [name.toLowerCase()];
+        if (rawAliases.trim()) {
+          rawAliases.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((a) => {
+            if (!aliases.includes(a)) aliases.push(a);
+          });
+        }
+
+        const slug = "custom_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") + "_" + Date.now().toString(36).slice(-4);
+        if (!state.customFoods) state.customFoods = {};
+        state.customFoods[slug] = {
+          name,
+          unit,
+          defaultQty: serving,
+          perUnit: {
+            kcal: kcal / serving,
+            protein: protein / serving,
+            carbs: carbs / serving,
+            fiber: fiber / serving,
+            fat: fat / serving,
+            sodium: sodium / serving
+          },
+          aliases,
+          isCustom: true
+        };
+        saveState();
+
+        // Reset fields & close
+        ["cdName", "cdAliases"].forEach((id) => { document.getElementById(id).value = ""; });
+        ["cdKcal", "cdProtein", "cdCarbs", "cdFiber", "cdFat", "cdSodium"].forEach((id) => { document.getElementById(id).value = "0"; });
+        document.getElementById("customDishModal").classList.remove("open");
+        showStatus(`Saved custom dish "${name}" — now searchable and recognized in Quick Text Log.`);
+      });
+
+      // ---- Backup, Restore & CSV ----
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -2031,11 +2389,12 @@
               return;
             }
             state = {
-              selectedDate: parsed.selectedDate || formatTodayISO(),
-              days: sanitizeDays(parsed.days)
+              selectedDate: isValidISODate(parsed.selectedDate) ? parsed.selectedDate : formatTodayISO(),
+              days: sanitizeDays(parsed.days),
+              customFoods: sanitizeCustomFoods(parsed.customFoods)
             };
             saveState();
-            renderDailyView();
+            renderCurrentView();
             showStatus("Restored data from backup file.");
           } catch (err) {
             showStatus("Could not read backup file.");
@@ -2046,12 +2405,13 @@
       });
 
       document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const foods = getAllFoods();
         const lines = ["date,meal,food,qty,unit,kcal,protein_g,carbs_g,fiber_g,fat_g,sodium_mg"];
         Object.keys(state.days).sort().forEach((dKey) => {
           const day = state.days[dKey];
           ["breakfast", "lunch", "snack", "dinner"].forEach((slot) => {
             (day[slot] || []).forEach((entry) => {
-              const f = FOODS[entry.foodKey] || { name: entry.foodKey, unit: "" };
+              const f = foods[entry.foodKey] || { name: entry.foodKey, unit: "" };
               const n = calcEntryNutrition(entry);
               lines.push([
                 dKey,
@@ -2079,20 +2439,19 @@
         showStatus("Exported CSV file.");
       });
 
+      // ---- Micros Expand Toggle ----
+      document.getElementById("toggleMicrosBtn").addEventListener("click", () => {
+        const panel = document.getElementById("microsPanel");
+        const icon = document.getElementById("microsToggleIcon");
+        const btn = document.getElementById("toggleMicrosBtn");
+        const isOpen = panel.style.display !== "none";
+        panel.style.display = isOpen ? "none" : "block";
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        if (icon) icon.textContent = isOpen ? "+ Expand" : "- Collapse";
+      });
+
       renderDailyView();
       initFirebaseSync();
-
-      const toggleMicrosBtn = document.getElementById("toggleMicrosBtn");
-      if (toggleMicrosBtn) {
-        toggleMicrosBtn.addEventListener("click", () => {
-          const panel = document.getElementById("microsPanel");
-          const icon = document.getElementById("microsToggleIcon");
-          const isOpen = panel.style.display !== "none";
-          panel.style.display = isOpen ? "none" : "block";
-          toggleMicrosBtn.setAttribute("aria-expanded", String(!isOpen));
-          if (icon) icon.textContent = isOpen ? "+ Expand" : "- Collapse";
-        });
-      }
     })();
   </script>
 </body>
