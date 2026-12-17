@@ -493,6 +493,29 @@
     .status-banner.show {
       display: block;
     }
+
+    .auth-gate {
+      max-width: 440px;
+      margin: 28px auto;
+    }
+
+    .auth-gate .action-bar {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .auth-gate input {
+      max-width: none !important;
+    }
+
+    .auth-gate-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .auth-gate-buttons button {
+      flex: 1;
+    }
   </style>
 </head>
 <body>
@@ -514,21 +537,28 @@
     </div>
   </header>
 
-  <main class="container">
-    <!-- ACCOUNT & CLOUD SYNC CARD -->
-    <div class="card" id="authCard">
-      <div class="controls-row">
-        <div>
-          <h2 class="card-title" style="margin:0;">Account &amp; Cloud Sync</h2>
-          <p class="muted" id="authStatusText" style="margin:2px 0 0;">Signed out — using local browser storage only. Sign in or create an account to sync private history.</p>
-        </div>
-        <div class="action-bar" id="signedOutControls">
-          <input type="email" id="authEmailInput" placeholder="Email address" autocomplete="email" style="max-width:215px;" />
-          <input type="password" id="authPasswordInput" placeholder="Password (6+ chars)" autocomplete="current-password" style="max-width:190px;" />
+  <!-- LOGIN FIRST GATE (SHOWN WHEN SIGNED OUT) -->
+  <section id="loginGate" class="container">
+    <div class="card auth-gate">
+      <h2 class="card-title">Sign In to Nutrition Tracker</h2>
+      <p class="muted" id="loginGateStatus">Sign in or create an account to open your nutrition tracker.</p>
+      <div class="action-bar" style="margin-top:12px;">
+        <input type="email" id="authEmailInput" placeholder="Email address" autocomplete="email" />
+        <input type="password" id="authPasswordInput" placeholder="Password (6+ chars)" autocomplete="current-password" />
+        <div class="auth-gate-buttons">
           <button type="button" class="primary" id="signInBtn">Sign In</button>
           <button type="button" id="signUpBtn">Create Account</button>
         </div>
-        <div class="action-bar" id="signedInControls" style="display:none;">
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRITION TRACKER APP (SHOWN AFTER SIGN IN) -->
+  <main class="container" id="appShell" style="display:none;">
+    <div class="card" id="sessionBar">
+      <div class="controls-row">
+        <p class="muted" id="authStatusText" style="margin:0;">Signed in</p>
+        <div class="action-bar">
           <button type="button" id="syncNowBtn">Sync Now</button>
           <button type="button" class="danger" id="signOutBtn">Sign Out</button>
         </div>
@@ -1055,21 +1085,27 @@
             cloudUnsubscribe = null;
           }
 
-          const signedOutEl = document.getElementById("signedOutControls");
-          const signedInEl = document.getElementById("signedInControls");
+         const loginGateEl = document.getElementById("loginGate");
+          const appShellEl = document.getElementById("appShell");
+          const gateStatusEl = document.getElementById("loginGateStatus");
           const headerSubEl = document.getElementById("headerSub");
 
           if (!user) {
             currentUser = null;
             state = { selectedDate: formatTodayISO(), days: {} };
             localStorage.removeItem(STORAGE_KEY);
-            signedOutEl.style.display = "flex";
-            signedInEl.style.display = "none";
-            statusEl.textContent = "Signed out — using local browser storage only. Sign in or create an account to sync private history.";
-            if (headerSubEl) headerSubEl.textContent = "30yo Male Benchmark • Local Mode (10% Deficit)";
-            renderDailyView();
+            if (loginGateEl) loginGateEl.style.display = "block";
+            if (appShellEl) appShellEl.style.display = "none";
+            if (gateStatusEl) gateStatusEl.textContent = "Sign in or create an account to open your nutrition tracker.";
+            if (headerSubEl) headerSubEl.textContent = "30yo Male Benchmark • Sign In Required (10% Deficit)";
             return;
           }
+
+          currentUser = user;
+          if (loginGateEl) loginGateEl.style.display = "none";
+          if (appShellEl) appShellEl.style.display = "block";
+          statusEl.textContent = `Signed in as ${user.email} — private cloud sync active`;
+          if (headerSubEl) headerSubEl.textContent = `30yo Male Benchmark • Synced (${user.email})`;          }
 
           currentUser = user;
           signedOutEl.style.display = "none";
