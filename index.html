@@ -494,6 +494,60 @@
 
     .status-banner.show { display: block; }
 
+    .audit-banner {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      font-size: 0.88rem;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .audit-banner.show { display: flex; }
+
+    .audit-pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .audit-pill {
+      padding: 4px 10px;
+      min-height: 30px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .audit-pill.active {
+      background: #d97706;
+      color: #fff;
+      border-color: #d97706;
+    }
+
+    .inline-fade-warning {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    .inline-fade-warning.show { display: block; opacity: 1; }
+    .inline-fade-warning.fade-out { opacity: 0; }
+
     /* Login Gate */
     .auth-gate {
       max-width: 440px;
@@ -752,6 +806,29 @@
             <button type="button" class="danger" id="clearDayBtn">Clear Day</button>
           </div>
         </div>
+      </div>
+
+      <!-- PAST-WEEK AUDIT BANNER & REVIEW PILL STRIP -->
+      <div id="pastWeekAuditBanner" class="audit-banner" role="region" aria-label="Past week meal log check">
+        <div class="controls-row">
+          <div id="pastWeekAuditText"></div>
+          <div class="action-bar">
+            <button type="button" class="primary mini-btn" id="auditReviewBtn">Review</button>
+            <button type="button" class="mini-btn" id="auditDismissBtn">Dismiss</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="reviewStrip" class="audit-banner" role="navigation" aria-label="Incomplete days review">
+        <div class="controls-row">
+          <strong style="font-size:0.84rem;">Reviewing incomplete days:</strong>
+          <div id="reviewPillsContainer" class="audit-pill-strip"></div>
+          <button type="button" class="mini-btn primary" id="reviewBackTodayBtn">Back to Today</button>
+        </div>
+      </div>
+
+      <div id="incompleteFadeWarning" class="inline-fade-warning" role="status" aria-live="polite">
+        Heads-up: Earlier days in this week are incomplete or missing. Logging partial or skipped meals can skew your 7-day/30-day averages and health records.
       </div>
 
       <!-- QUICK TEXT LOG (NATURAL LANGUAGE PARSER) -->
@@ -1377,6 +1454,10 @@
       let isApplyingRemoteUpdate = false;
       let activeView = "daily";
       let selectedModalFoodKey = "tomato_curry";
+      let auditDismissedForSession = false;
+      let inAuditReviewMode = false;
+      let fadeWarningTimer = null;
+      let fadeHideTimer = null;
 
       function getAllFoods() {
         return { ...BASE_FOODS, ...(state.customFoods || {}) };
@@ -1512,6 +1593,8 @@
 
           if (!user) {
             currentUser = null;
+            auditDismissedForSession = false;
+            inAuditReviewMode = false;
             state = { selectedDate: formatTodayISO(), days: {}, customFoods: {} };
             localStorage.removeItem(STORAGE_KEY);
             if (loginGateEl) loginGateEl.style.display = "block";
@@ -1540,7 +1623,7 @@
               const cloudDays = sanitizeDays(cloudVal.days);
               const cloudCustom = sanitizeCustomFoods(cloudVal.customFoods);
               state = {
-                selectedDate: isValidISODate(cloudVal.selectedDate) ? cloudVal.selectedDate : formatTodayISO(),
+                selectedDate: formatTodayISO(),
                 days: { ...cloudDays, ...sanitizeDays(state.days) },
                 customFoods: { ...cloudCustom, ...sanitizeCustomFoods(state.customFoods) }
               };
@@ -1572,7 +1655,7 @@
             if (remote && typeof remote === "object") {
               isApplyingRemoteUpdate = true;
               state = {
-                selectedDate: isValidISODate(remote.selectedDate) ? remote.selectedDate : state.selectedDate,
+                selectedDate: state.selectedDate,
                 days: sanitizeDays(remote.days),
                 customFoods: sanitizeCustomFoods(remote.customFoods)
               };
@@ -1790,6 +1873,96 @@
         summaryEl.textContent = `${pendingParsedItems.length} item(s) ready • ~${Math.round(totals.kcal)} kcal, ${totals.protein.toFixed(1)}g protein`;
       }
 
+      function getPastWeekAudit() {
+        const today = formatTodayISO();
+        const missing = [];
+        const partial = [];
+        for (let i = 7; i >= 1; i--) {
+          const iso = addDaysToISO(today, -i);
+          const dayObj = state.days[iso];
+          let activeSlots = 0;
+          if (dayObj) {
+            ["breakfast", "lunch", "snack", "dinner"].forEach((slot) => {
+              if (Array.isArray(dayObj[slot]) && dayObj[slot].length > 0) activeSlots += 1;
+            });
+          }
+          if (activeSlots === 0) missing.push(iso);
+          else if (activeSlots < 4) partial.push(iso);
+        }
+        const allFlagged = [...missing, ...partial].sort();
+        return { missing, partial, allFlagged };
+      }
+
+      function triggerFadeWarning() {
+        const el = document.getElementById("incompleteFadeWarning");
+        if (!el) return;
+        clearTimeout(fadeWarningTimer);
+        clearTimeout(fadeHideTimer);
+        el.classList.remove("fade-out");
+        el.classList.add("show");
+        fadeWarningTimer = setTimeout(() => {
+          el.classList.add("fade-out");
+          fadeHideTimer = setTimeout(() => {
+            el.classList.remove("show", "fade-out");
+          }, 650);
+        }, 10000);
+      }
+
+      function formatShortDate(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      }
+
+      function renderPastWeekAuditUI() {
+        const banner = document.getElementById("pastWeekAuditBanner");
+        const textEl = document.getElementById("pastWeekAuditText");
+        const strip = document.getElementById("reviewStrip");
+        const pillsEl = document.getElementById("reviewPillsContainer");
+        if (!banner || !textEl || !strip || !pillsEl) return;
+
+        const { missing, partial, allFlagged } = getPastWeekAudit();
+        const today = formatTodayISO();
+
+        if (!allFlagged.length) {
+          banner.classList.remove("show");
+          strip.classList.remove("show");
+          inAuditReviewMode = false;
+          return;
+        }
+
+        if (inAuditReviewMode) {
+          banner.classList.remove("show");
+          strip.classList.add("show");
+          pillsEl.innerHTML = "";
+          allFlagged.forEach((iso) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "audit-pill" + (iso === state.selectedDate ? " active" : "");
+            const tag = missing.includes(iso) ? "Missing" : "Partial";
+            btn.textContent = `${formatShortDate(iso)} (${tag})`;
+            btn.addEventListener("click", () => {
+              state.selectedDate = iso;
+              saveState();
+              renderCurrentView();
+            });
+            pillsEl.appendChild(btn);
+          });
+          return;
+        }
+
+        strip.classList.remove("show");
+        if (!auditDismissedForSession && state.selectedDate === today) {
+          const parts = [];
+          if (missing.length) parts.push(`<strong>No record:</strong> ${missing.map(formatShortDate).join(", ")}`);
+          if (partial.length) parts.push(`<strong>Partial meals:</strong> ${partial.map(formatShortDate).join(", ")}`);
+          textEl.innerHTML = `<strong>Past 7 days incomplete:</strong> ${parts.join(" &bull; ")}`;
+          banner.classList.add("show");
+        } else {
+          banner.classList.remove("show");
+        }
+      }
+
       function renderCurrentView() {
         if (activeView === "daily") renderDailyView();
         if (activeView === "weekly") renderWeeklyView();
@@ -1948,6 +2121,8 @@
 
           mealsGrid.appendChild(box);
         });
+
+        renderPastWeekAuditUI();
       }
 
       function renderWeeklyView() {
@@ -2559,6 +2734,29 @@
         panel.style.display = isOpen ? "none" : "block";
         btn.setAttribute("aria-expanded", String(!isOpen));
         if (icon) icon.textContent = isOpen ? "+ Expand" : "- Collapse";
+      });
+
+      document.getElementById("auditReviewBtn").addEventListener("click", () => {
+        const { allFlagged } = getPastWeekAudit();
+        if (!allFlagged.length) return;
+        inAuditReviewMode = true;
+        state.selectedDate = allFlagged[0];
+        saveState();
+        renderDailyView();
+      });
+
+      document.getElementById("auditDismissBtn").addEventListener("click", () => {
+        auditDismissedForSession = true;
+        inAuditReviewMode = false;
+        renderPastWeekAuditUI();
+        triggerFadeWarning();
+      });
+
+      document.getElementById("reviewBackTodayBtn").addEventListener("click", () => {
+        inAuditReviewMode = false;
+        state.selectedDate = formatTodayISO();
+        saveState();
+        renderDailyView();
       });
 
       renderDailyView();
