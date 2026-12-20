@@ -700,6 +700,68 @@
     }
 
     .search-item:last-child { border-bottom: none; }
+
+    /* Mobile-only CSS polish (< 640px) */
+    @media (max-width: 639px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .container {
+        padding: 10px 12px 40px;
+        gap: 10px;
+      }
+
+      .card {
+        padding: 13px;
+      }
+
+      /* Prevent iOS Safari auto-zoom on input focus */
+      input[type="date"],
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="number"],
+      select,
+      textarea {
+        font-size: 16px;
+      }
+
+      /* Keep review pill strip compact via horizontal scroll */
+      .audit-pill-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+
+      .audit-pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      /* Cleaner chip layout on narrow screens */
+      .chip {
+        width: 100%;
+        justify-content: space-between;
+        padding: 8px 10px;
+      }
+
+      .chip input {
+        width: 76px;
+        font-size: 15px;
+      }
+
+      .chip select {
+        font-size: 14px;
+      }
+    }
   </style>
 </head>
 <body>
