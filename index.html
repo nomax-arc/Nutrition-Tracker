@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nutri90 Tracker</title>
+  <title>Nutrimax Tracker</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -1056,7 +1056,7 @@
       <div class="brand">
         <div class="brand-badge">90%</div>
         <div>
-          <h1 class="brand-title">Nutri90 Tracker</h1>
+          <h1 class="brand-title">Nutrimax Tracker</h1>
           <p class="brand-sub" id="headerSub">30yo Male Benchmark • Sign In Required (10% Deficit)</p>
         </div>
       </div>
@@ -1102,7 +1102,7 @@
 
     <div class="drawer-footer">
       <button type="button" class="drawer-item danger" id="drawerSignOutBtn">Sign Out</button>
-      <div class="muted" style="font-size:0.75rem; padding:0 12px;">Nutri90 Tracker • Cloud Synced</div>
+      <div class="muted" style="font-size:0.75rem; padding:0 12px;">Nutrimax Tracker • Cloud Synced</div>
     </div>
   </aside>
   <div id="quickTextBackdrop" class="sheet-backdrop"></div>
@@ -1110,7 +1110,7 @@
   <!-- LOGIN FIRST GATE (SHOWN WHEN SIGNED OUT) -->
   <section id="loginGate" class="container">
     <div class="card auth-gate">
-      <h2 class="card-title" style="font-size:1.25rem;">Sign In to Nutri90 Tracker</h2>
+      <h2 class="card-title" style="font-size:1.25rem;">Sign In to Nutrimax Tracker</h2>
       <p class="muted" id="loginGateStatus" style="margin-top:2px;">Sign in or create an account to open your private nutrition dashboard.</p>
 
       <div id="authErrorBox" class="auth-error" role="alert" aria-live="polite" style="margin-top:10px;"></div>
@@ -1480,7 +1480,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "nutri90_tracker_v3_data";
+      const STORAGE_KEY = "Nutrimax_tracker_v3_data";
 
       const FIREBASE_CONFIG = {
         apiKey: "AIzaSyB_ySNR8U3EMFaqQDcGuw0REXt9kdwcoFM",
@@ -3057,7 +3057,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `nutri90-backup-${formatTodayISO()}.json`;
+        a.download = `Nutrimax-backup-${formatTodayISO()}.json`;
         a.click();
         URL.revokeObjectURL(url);
         showStatus("Downloaded JSON backup file.");
@@ -3123,7 +3123,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `nutri90-entries-${formatTodayISO()}.csv`;
+        a.download = `Nutrimax-entries-${formatTodayISO()}.csv`;
         a.click();
         URL.revokeObjectURL(url);
         showStatus("Exported CSV file.");
