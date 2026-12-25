@@ -1366,40 +1366,36 @@
       transform: scale(0.98);
     }
   
-    /* ===== Modernized Split-Screen Login Gate (Web & Mobile) ===== */
+    /* ===== Split-Screen Login Gate (Web App Mockup_2 Style) ===== */
     #loginGate {
-      max-width: 1040px;
-      margin: 22px auto 40px;
-      padding: 0 16px;
+      max-width: none;
+      margin: 0;
+      padding: 0;
     }
 
     .login-split {
       display: grid;
       grid-template-columns: 1fr;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+      min-height: calc(100vh - 64px);
+      background: #eef4f2;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 900px) {
       .login-split {
-        grid-template-columns: 1.08fr 0.92fr;
-        min-height: 580px;
+        grid-template-columns: 1.15fr 0.85fr;
       }
     }
 
     .login-hero {
       position: relative;
       isolation: isolate;
-      background: #062825;
-      color: #f8fafc;
-      padding: 28px 24px;
+      background: #0b1f1d;
+      color: #ffffff;
+      padding: 32px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
       overflow: hidden;
     }
 
@@ -1409,7 +1405,7 @@
       inset: -14px;
       z-index: -1;
       background: url("./assets/login-hero-web.jpg") center / cover no-repeat;
-      filter: blur(5px) saturate(1.05);
+      filter: blur(4.5px) saturate(1.06);
       transform: scale(1.04);
     }
 
@@ -1419,17 +1415,25 @@
       inset: 0;
       z-index: -1;
       background: linear-gradient(
-        145deg,
-        rgba(6, 40, 37, 0.72) 0%,
-        rgba(15, 76, 69, 0.62) 55%,
-        rgba(11, 19, 36, 0.80) 100%
+        180deg,
+        rgba(10, 22, 20, 0.34) 0%,
+        rgba(10, 22, 20, 0.52) 55%,
+        rgba(10, 22, 20, 0.66) 100%
       );
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 900px) {
       .login-hero {
-        padding: 36px 34px;
+        padding: 38px 36px;
       }
+    }
+
+    .login-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .login-hero-brand {
@@ -1437,78 +1441,136 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
     }
 
     .login-hero-badge {
-      background: #14b8a6;
-      color: #062825;
+      background: #0f9d8a;
+      color: #ffffff;
       font-weight: 900;
       font-size: 0.92rem;
       padding: 6px 10px;
-      border-radius: 11px;
+      border-radius: 10px;
     }
 
     .login-hero-title {
       margin: 0;
-      font-size: 1.65rem;
-      line-height: 1.18;
+      font-size: 1.75rem;
+      line-height: 1.15;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 900px) {
       .login-hero-title {
-        font-size: 2.15rem;
+        font-size: 2.35rem;
       }
     }
 
     .login-hero-sub {
-      margin: 10px 0 0;
-      color: #ccfbf1;
-      font-size: 0.94rem;
-      max-width: 400px;
+      margin: 12px 0 0;
+      color: #e2f5f0;
+      font-size: 0.98rem;
+      max-width: 440px;
     }
 
-    .login-hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+    .hero-float-cluster {
+      display: inline-flex;
+      align-items: stretch;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(241, 245, 243, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #0f172a;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
     }
 
-    .hero-glass-card {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 14px;
-      padding: 12px 10px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+    .hero-ring-card {
+      width: 96px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border: 3px solid #0f766e;
     }
 
-    .hero-glass-val {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #ffffff;
+    .hero-ring-card strong {
+      font-size: 1.15rem;
+      line-height: 1.1;
     }
 
-    .hero-glass-label {
+    .hero-ring-card span {
       font-size: 0.72rem;
-      color: #cbd5e1;
-      margin-top: 2px;
+      color: #475569;
+    }
+
+    .hero-mini-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-mini-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .hero-mini-tile {
+      background: rgba(255, 255, 255, 0.84);
+      border-radius: 10px;
+      padding: 7px 10px;
+      min-width: 92px;
+    }
+
+    .hero-mini-tile strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+
+    .hero-mini-tile span {
+      font-size: 0.7rem;
+      color: #475569;
     }
 
     .login-form-pane {
-      padding: 26px 22px;
+      background: radial-gradient(circle at 75% 15%, #f5f9f8 0%, #e7efec 100%);
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      background: #ffffff;
+      padding: 28px 20px;
     }
 
-    @media (min-width: 768px) {
-      .login-form-pane {
-        padding: 36px 34px;
-      }
+    .login-card-shell {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #dce6e2;
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .login-card-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .login-card-brand .login-hero-badge {
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 8px;
     }
 
     .login-form-pane .auth-gate-hero {
@@ -1516,6 +1578,40 @@
       text-align: left;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .login-auth-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .login-inline-link {
+      background: none;
+      border: none;
+      padding: 0;
+      min-height: auto;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .login-stay-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .login-stay-label input {
+      width: auto;
+      margin: 0;
     }
 
     /* ===== Speech-to-Text Input Wrapper ===== */
@@ -1646,80 +1742,117 @@
   <section id="loginGate">
     <div class="login-split">
       <div class="login-hero">
-        <div class="login-hero-brand">
-          <span class="login-hero-badge">90%</span>
-          <span>Nutri90 Tracker</span>
+        <div class="login-hero-top">
+          <div class="login-hero-brand">
+            <span class="login-hero-badge">90%</span>
+            <span>Nutri90 Tracker</span>
+          </div>
+          <div class="hero-float-cluster" aria-hidden="true">
+            <div class="hero-ring-card">
+              <strong>92%</strong>
+              <span>Coverage</span>
+            </div>
+            <div class="hero-mini-stack">
+              <div class="hero-mini-tile">
+                <strong>2,070 kcal/day</strong>
+                <span>90% RDA Target</span>
+              </div>
+              <div class="hero-mini-row">
+                <div class="hero-mini-tile">
+                  <strong>54g / 54g</strong>
+                  <span>Protein</span>
+                </div>
+                <div class="hero-mini-tile">
+                  <strong>29g</strong>
+                  <span>Fiber</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
         <div>
           <h2 class="login-hero-title">Your 90% RDA<br/>Nutrition Dashboard</h2>
-          <p class="login-hero-sub">Dynamic micronutrient tracking, daily meal logs, voice-assisted food entry, and automated wellness insights synced privately to your account.</p>
+          <p class="login-hero-sub">Dynamic micronutrient tracking, daily meal logs, and automated wellness insights.</p>
         </div>
-        <div class="login-hero-stats" aria-hidden="true">
-          <div class="hero-glass-card">
-            <div class="hero-glass-val">92%</div>
-            <div class="hero-glass-label">Coverage Ring</div>
+
+        <div class="hero-float-cluster" aria-hidden="true" style="align-self:flex-start;">
+          <div class="hero-mini-tile">
+            <strong>2,070</strong>
+            <span>kcal / day</span>
           </div>
-          <div class="hero-glass-card">
-            <div class="hero-glass-val">2,070</div>
-            <div class="hero-glass-label">kcal / day</div>
+          <div class="hero-mini-tile">
+            <strong>54g / 54g</strong>
+            <span>Protein</span>
           </div>
-          <div class="hero-glass-card">
-            <div class="hero-glass-val">18+</div>
-            <div class="hero-glass-label">Vitamins &amp; Minerals</div>
+          <div class="hero-mini-tile">
+            <strong>29g</strong>
+            <span>Fiber</span>
           </div>
         </div>
       </div>
 
       <div class="login-form-pane">
-        <div class="auth-gate-hero">
-          <h2 class="card-title" id="loginGateTitle" style="font-size:1.35rem; margin:0;">Sign In to Nutri90 Tracker</h2>
-          <p class="muted" id="loginGateStatus" style="margin:4px 0 0;">Sign in or create an account to open your private nutrition dashboard.</p>
-        </div>
-
-        <div id="authErrorBox" class="auth-error" role="alert" aria-live="polite" style="margin-top:12px;"></div>
-        <div id="authInfoBox" class="auth-info" role="status" aria-live="polite" style="margin-top:12px;"></div>
-
-        <div class="action-bar" style="margin-top:14px; flex-direction:column; width:100%;">
-          <div>
-            <label for="authEmailInput">Email address</label>
-            <input type="email" id="authEmailInput" placeholder="you@example.com" autocomplete="email" />
+        <div class="login-card-shell">
+          <div class="login-card-brand">
+            <span class="login-hero-badge">90%</span>
+            <span>Nutri90 Tracker</span>
+          </div>
+          <div class="auth-gate-hero">
+            <h2 class="card-title" id="loginGateTitle" style="font-size:1.45rem; margin:0;">Sign In to Nutri90 Tracker</h2>
+            <p class="muted" id="loginGateStatus" style="margin:4px 0 0;">Sign in or create an account to open your private nutrition dashboard.</p>
           </div>
 
-          <div>
-            <label for="authPasswordInput">Password</label>
-            <div class="password-wrap">
-              <input type="password" id="authPasswordInput" placeholder="Enter password (6+ chars)" autocomplete="current-password" />
-              <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password" title="Show or hide password">
-                <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <svg id="eyeOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-                  <line x1="1" y1="1" x2="23" y2="23"></line>
-                </svg>
-              </button>
+          <div id="authErrorBox" class="auth-error" role="alert" aria-live="polite" style="margin-top:12px;"></div>
+          <div id="authInfoBox" class="auth-info" role="status" aria-live="polite" style="margin-top:12px;"></div>
+
+          <div class="action-bar" style="margin-top:14px; flex-direction:column; width:100%;">
+            <div>
+              <label for="authEmailInput">Email address</label>
+              <input type="email" id="authEmailInput" placeholder="you@example.com" autocomplete="email" />
+            </div>
+
+            <div>
+              <label for="authPasswordInput">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="authPasswordInput" placeholder="Enter password (6+ chars)" autocomplete="current-password" />
+                <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password" title="Show or hide password">
+                  <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg id="eyeOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
+
+            <button type="button" class="primary" id="signInBtn" style="width:100%;">Sign In &rarr;</button>
+
+            <div class="auth-divider">Or continue with</div>
+
+            <button type="button" class="google-btn" id="googleSignInBtn">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
+                <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+                <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+                <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+
+            <div class="login-auth-meta-row">
+              <span>Don't have an account? <button type="button" class="login-inline-link" id="signUpBtn">Create one</button></span>
+              <label class="login-stay-label" for="staySignedInCheckbox">
+                <input type="checkbox" id="staySignedInCheckbox" checked />
+                <span>Stay signed in</span>
+              </label>
             </div>
           </div>
-
-          <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
-
-          <div class="auth-gate-buttons">
-            <button type="button" class="primary" id="signInBtn">Sign In</button>
-            <button type="button" id="signUpBtn">Create Account</button>
-          </div>
-
-          <div class="auth-divider">or continue with</div>
-
-          <button type="button" class="google-btn" id="googleSignInBtn">
-            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-              <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
-              <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
-              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
-              <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/>
-            </svg>
-            <span>Continue with Google</span>
-          </button>
         </div>
       </div>
     </div>
@@ -3677,6 +3810,12 @@
 
         setAuthButtonsBusy(true);
         try {
+          const staySignedIn = document.getElementById("staySignedInCheckbox")?.checked !== false;
+          await auth.setPersistence(
+            staySignedIn
+              ? firebase.auth.Auth.Persistence.LOCAL
+              : firebase.auth.Auth.Persistence.SESSION
+          );
           await auth.signInWithEmailAndPassword(email, pass);
           document.getElementById("authPasswordInput").value = "";
           showStatus("Signed in and synced your history.");
@@ -3712,6 +3851,12 @@
         provider.setCustomParameters({ prompt: "select_account" });
         setAuthButtonsBusy(true);
         try {
+          const staySignedIn = document.getElementById("staySignedInCheckbox")?.checked !== false;
+          await auth.setPersistence(
+            staySignedIn
+              ? firebase.auth.Auth.Persistence.LOCAL
+              : firebase.auth.Auth.Persistence.SESSION
+          );
           await auth.signInWithPopup(provider);
           showStatus("Signed in with Google.");
         } catch (err) {
