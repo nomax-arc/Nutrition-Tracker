@@ -1211,6 +1211,157 @@
       }
     }
 
+
+    /* ===== Top-Right Profile Dropdown & Login Gate Polish ===== */
+    .profile-menu-wrap {
+      position: relative;
+      display: none;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .profile-menu-wrap.signed-in {
+        display: inline-flex;
+      }
+      body.signed-in #sessionBar {
+        display: none;
+      }
+    }
+
+    .profile-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px 5px 6px;
+      min-height: 38px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.86rem;
+      font-weight: 600;
+      max-width: 230px;
+    }
+
+    .profile-trigger:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .profile-trigger-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #14b8a6;
+      color: #062825;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-trigger-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 230px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 80;
+    }
+
+    .profile-dropdown.open {
+      display: flex;
+    }
+
+    .profile-dropdown-header {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .profile-dropdown-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-dropdown-email {
+      font-size: 0.76rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-dropdown-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 11px;
+      min-height: 38px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile-dropdown-item:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .profile-dropdown-item.danger {
+      color: var(--rose);
+    }
+
+    .profile-dropdown-item.danger:hover:not(:disabled) {
+      background: var(--rose-soft);
+    }
+
+    .auth-gate-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .auth-gate-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #14b8a6;
+      color: #062825;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
     button:active:not(:disabled) {
       transform: scale(0.98);
     }
@@ -1233,6 +1384,22 @@
         <button type="button" class="nav-btn" data-view="monthly">Monthly (30d)</button>
         <button type="button" class="nav-btn" data-view="data">Backup &amp; CSV</button>
       </nav>
+      <div class="profile-menu-wrap" id="profileMenuWrap">
+        <button type="button" class="profile-trigger" id="profileMenuBtn" aria-expanded="false" aria-haspopup="menu">
+          <span class="profile-trigger-avatar" id="headerAvatar">U</span>
+          <span class="profile-trigger-name" id="headerUserName">User</span>
+          <span aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="profile-dropdown" id="profileDropdown" role="menu">
+          <div class="profile-dropdown-header">
+            <div class="profile-dropdown-name" id="dropdownUserName">User</div>
+            <div class="profile-dropdown-email" id="dropdownUserEmail"></div>
+          </div>
+          <button type="button" class="profile-dropdown-item" id="dropdownProfileBtn" role="menuitem">My Profile &amp; Targets</button>
+          <button type="button" class="profile-dropdown-item" id="dropdownSyncBtn" role="menuitem">Sync Now</button>
+          <button type="button" class="profile-dropdown-item danger" id="dropdownSignOutBtn" role="menuitem">Sign Out</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -1244,7 +1411,8 @@
         <div class="drawer-avatar" id="drawerAvatar">U</div>
         <div class="drawer-user-meta">
           <div class="drawer-user-email" id="drawerUserEmail">Signed in</div>
-          </div>
+          <div class="drawer-user-sub" id="drawerUserSub"></div>
+        </div>
         <button type="button" class="mini-btn" id="closeDrawerBtn" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <button type="button" class="primary mini-btn" id="drawerSyncBtn" style="width:100%;">Sync Now</button>
@@ -1277,8 +1445,11 @@
   <!-- LOGIN FIRST GATE (SHOWN WHEN SIGNED OUT) -->
   <section id="loginGate" class="container">
     <div class="card auth-gate">
-      <h2 class="card-title" style="font-size:1.25rem;">Sign In to Nutri90 Tracker</h2>
-      <p class="muted" id="loginGateStatus" style="margin-top:2px;">Sign in or create an account to open your private nutrition dashboard.</p>
+      <div class="auth-gate-hero">
+        <div class="auth-gate-badge">90%</div>
+        <h2 class="card-title" style="font-size:1.28rem; margin:0;">Sign In to Nutri90 Tracker</h2>
+        <p class="muted" id="loginGateStatus" style="margin:4px 0 0;">Sign in or create an account to open your private nutrition dashboard.</p>
+      </div>
 
       <div id="authErrorBox" class="auth-error" role="alert" aria-live="polite" style="margin-top:10px;"></div>
       <div id="authInfoBox" class="auth-info" role="status" aria-live="polite" style="margin-top:10px;"></div>
@@ -2367,8 +2538,12 @@
             if (mainNavEl) mainNavEl.style.display = "none";
             const openDrw = document.getElementById("openDrawerBtn");
             const fabBtn = document.getElementById("fabLogBtn");
+            const profWrap = document.getElementById("profileMenuWrap");
             if (openDrw) openDrw.classList.remove("signed-in");
             if (fabBtn) fabBtn.classList.remove("signed-in");
+            if (profWrap) profWrap.classList.remove("signed-in");
+            document.body.classList.remove("signed-in");
+            closeProfileDropdown();
             closeDrawer();
             closeQuickTextSheet();
             document.body.classList.add("signed-out");
@@ -2390,16 +2565,16 @@
             }
           } catch (e) {}
           const displayId = getUsername(user);
+          syncUserIdentityUI(user);
           if (statusEl) statusEl.textContent = `Signed in as ${displayId} — private cloud sync active`;
           if (headerSubEl) headerSubEl.textContent = `Synced (${displayId})`;
           const openDrwIn = document.getElementById("openDrawerBtn");
           const fabBtnIn = document.getElementById("fabLogBtn");
-          const drwEmail = document.getElementById("drawerUserEmail");
-          const drwAvatar = document.getElementById("drawerAvatar");
+          const profWrapIn = document.getElementById("profileMenuWrap");
           if (openDrwIn) openDrwIn.classList.add("signed-in");
           if (fabBtnIn) fabBtnIn.classList.add("signed-in");
-          if (drwEmail) drwEmail.textContent = displayId;
-          if (drwAvatar) drwAvatar.textContent = String(displayId).charAt(0).toUpperCase() || "U";
+          if (profWrapIn) profWrapIn.classList.add("signed-in");
+          document.body.classList.add("signed-in");
 
           const userRef = db.ref(`users/${user.uid}/trackerState`);
 
@@ -3676,10 +3851,56 @@
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
+          closeProfileDropdown();
           closeDrawer();
           closeQuickTextSheet();
         }
       });
+
+      function syncUserIdentityUI(user) {
+        const uname = getUsername(user);
+        const initial = String(uname).charAt(0).toUpperCase() || "U";
+        const email = user && user.email ? String(user.email) : "";
+        const drwEmail = document.getElementById("drawerUserEmail");
+        const drwSub = document.getElementById("drawerUserSub");
+        const drwAvatar = document.getElementById("drawerAvatar");
+        const hdrName = document.getElementById("headerUserName");
+        const hdrAvatar = document.getElementById("headerAvatar");
+        const ddName = document.getElementById("dropdownUserName");
+        const ddEmail = document.getElementById("dropdownUserEmail");
+        if (drwEmail) drwEmail.textContent = uname;
+        if (drwSub) drwSub.textContent = email && email !== uname ? email : "Cloud synced";
+        if (drwAvatar) drwAvatar.textContent = initial;
+        if (hdrName) hdrName.textContent = uname;
+        if (hdrAvatar) hdrAvatar.textContent = initial;
+        if (ddName) ddName.textContent = uname;
+        if (ddEmail) ddEmail.textContent = email;
+      }
+
+      function closeProfileDropdown() {
+        const dd = document.getElementById("profileDropdown");
+        const btn = document.getElementById("profileMenuBtn");
+        if (dd) dd.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+
+      const profileMenuBtn = document.getElementById("profileMenuBtn");
+      const profileDropdown = document.getElementById("profileDropdown");
+      if (profileMenuBtn && profileDropdown) {
+        profileMenuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = profileDropdown.classList.toggle("open");
+          profileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+        document.addEventListener("click", (e) => {
+          if (!profileDropdown.contains(e.target) && !profileMenuBtn.contains(e.target)) {
+            closeProfileDropdown();
+          }
+        });
+      }
+      wireDrawerClick("dropdownProfileBtn", "openProfileBtn");
+      wireDrawerClick("dropdownSyncBtn", "syncNowBtn");
+      wireDrawerClick("dropdownSignOutBtn", "signOutBtn");
 
       // ---- Profile Modal Wiring ----
       function openProfileModal() {
@@ -3724,11 +3945,7 @@
             await db.ref(`users/${currentUser.uid}/profile`).set(profile);
           } catch (e) {}
         }
-        const uname = getUsername(currentUser);
-        const drwEmail = document.getElementById("drawerUserEmail");
-        const drwAvatar = document.getElementById("drawerAvatar");
-        if (drwEmail) drwEmail.textContent = uname;
-        if (drwAvatar) drwAvatar.textContent = String(uname).charAt(0).toUpperCase() || "U";
+        syncUserIdentityUI(currentUser);
         document.getElementById("profileModal").classList.remove("open");
         renderCurrentView();
         showStatus(`Profile saved! Daily target updated to ${TARGETS_90.kcal.toLocaleString()} kcal.`);
