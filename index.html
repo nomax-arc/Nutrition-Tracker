@@ -1365,6 +1365,185 @@
     button:active:not(:disabled) {
       transform: scale(0.98);
     }
+  
+    /* ===== Modernized Split-Screen Login Gate (Web & Mobile) ===== */
+    #loginGate {
+      max-width: 1040px;
+      margin: 22px auto 40px;
+      padding: 0 16px;
+    }
+
+    .login-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      .login-split {
+        grid-template-columns: 1.08fr 0.92fr;
+        min-height: 580px;
+      }
+    }
+
+    .login-hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.35), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(15, 118, 110, 0.45), transparent 52%),
+        linear-gradient(145deg, #062825 0%, #0f4c45 55%, #0b1324 100%);
+      color: #f8fafc;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .login-hero {
+        padding: 36px 34px;
+      }
+    }
+
+    .login-hero-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .login-hero-badge {
+      background: #14b8a6;
+      color: #062825;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 6px 10px;
+      border-radius: 11px;
+    }
+
+    .login-hero-title {
+      margin: 0;
+      font-size: 1.65rem;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 768px) {
+      .login-hero-title {
+        font-size: 2.15rem;
+      }
+    }
+
+    .login-hero-sub {
+      margin: 10px 0 0;
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      max-width: 400px;
+    }
+
+    .login-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .hero-glass-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px 10px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .hero-glass-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero-glass-label {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .login-form-pane {
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .login-form-pane {
+        padding: 36px 34px;
+      }
+    }
+
+    .login-form-pane .auth-gate-hero {
+      align-items: flex-start;
+      text-align: left;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ===== Speech-to-Text Input Wrapper ===== */
+    .voice-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .voice-input-wrap textarea {
+      padding-right: 48px;
+    }
+
+    .voice-btn {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      width: 34px;
+      height: 34px;
+      min-height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .voice-btn:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .voice-btn.listening {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.22);
+      animation: voicePulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes voicePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
   </style>
 </head>
 <body>
@@ -1443,58 +1622,84 @@
   <div id="quickTextBackdrop" class="sheet-backdrop"></div>
 
   <!-- LOGIN FIRST GATE (SHOWN WHEN SIGNED OUT) -->
-  <section id="loginGate" class="container">
-    <div class="card auth-gate">
-      <div class="auth-gate-hero">
-        <div class="auth-gate-badge">90%</div>
-        <h2 class="card-title" style="font-size:1.28rem; margin:0;">Sign In to Nutri90 Tracker</h2>
-        <p class="muted" id="loginGateStatus" style="margin:4px 0 0;">Sign in or create an account to open your private nutrition dashboard.</p>
-      </div>
-
-      <div id="authErrorBox" class="auth-error" role="alert" aria-live="polite" style="margin-top:10px;"></div>
-      <div id="authInfoBox" class="auth-info" role="status" aria-live="polite" style="margin-top:10px;"></div>
-
-      <div class="action-bar" style="margin-top:14px;">
-        <div>
-          <label for="authEmailInput">Email address</label>
-          <input type="email" id="authEmailInput" placeholder="you@example.com" autocomplete="email" />
+  <section id="loginGate">
+    <div class="login-split">
+      <div class="login-hero">
+        <div class="login-hero-brand">
+          <span class="login-hero-badge">90%</span>
+          <span>Nutri90 Tracker</span>
         </div>
-
         <div>
-          <label for="authPasswordInput">Password</label>
-          <div class="password-wrap">
-            <input type="password" id="authPasswordInput" placeholder="Enter password (6+ chars)" autocomplete="current-password" />
-            <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password" title="Show or hide password">
-              <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-              <svg id="eyeOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-                <line x1="1" y1="1" x2="23" y2="23"></line>
-              </svg>
-            </button>
+          <h2 class="login-hero-title">Your 90% RDA<br/>Nutrition Dashboard</h2>
+          <p class="login-hero-sub">Dynamic micronutrient tracking, daily meal logs, voice-assisted food entry, and automated wellness insights synced privately to your account.</p>
+        </div>
+        <div class="login-hero-stats" aria-hidden="true">
+          <div class="hero-glass-card">
+            <div class="hero-glass-val">92%</div>
+            <div class="hero-glass-label">Coverage Ring</div>
+          </div>
+          <div class="hero-glass-card">
+            <div class="hero-glass-val">2,070</div>
+            <div class="hero-glass-label">kcal / day</div>
+          </div>
+          <div class="hero-glass-card">
+            <div class="hero-glass-val">18+</div>
+            <div class="hero-glass-label">Vitamins &amp; Minerals</div>
           </div>
         </div>
+      </div>
 
-        <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
-
-        <div class="auth-gate-buttons">
-          <button type="button" class="primary" id="signInBtn">Sign In</button>
-          <button type="button" id="signUpBtn">Create Account</button>
+      <div class="login-form-pane">
+        <div class="auth-gate-hero">
+          <h2 class="card-title" id="loginGateTitle" style="font-size:1.35rem; margin:0;">Sign In to Nutri90 Tracker</h2>
+          <p class="muted" id="loginGateStatus" style="margin:4px 0 0;">Sign in or create an account to open your private nutrition dashboard.</p>
         </div>
 
-        <div class="auth-divider">or</div>
+        <div id="authErrorBox" class="auth-error" role="alert" aria-live="polite" style="margin-top:12px;"></div>
+        <div id="authInfoBox" class="auth-info" role="status" aria-live="polite" style="margin-top:12px;"></div>
 
-        <button type="button" class="google-btn" id="googleSignInBtn">
-          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
-            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
-            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
-            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/>
-          </svg>
-          <span>Continue with Google</span>
-        </button>
+        <div class="action-bar" style="margin-top:14px; flex-direction:column; width:100%;">
+          <div>
+            <label for="authEmailInput">Email address</label>
+            <input type="email" id="authEmailInput" placeholder="you@example.com" autocomplete="email" />
+          </div>
+
+          <div>
+            <label for="authPasswordInput">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="authPasswordInput" placeholder="Enter password (6+ chars)" autocomplete="current-password" />
+              <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password" title="Show or hide password">
+                <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eyeOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
+
+          <div class="auth-gate-buttons">
+            <button type="button" class="primary" id="signInBtn">Sign In</button>
+            <button type="button" id="signUpBtn">Create Account</button>
+          </div>
+
+          <div class="auth-divider">or continue with</div>
+
+          <button type="button" class="google-btn" id="googleSignInBtn">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
+              <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+              <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -1526,7 +1731,6 @@
           <div class="action-bar daily-secondary-actions">
             <button type="button" class="primary" id="openLogModalBtn">+ Log Food</button>
             <button type="button" id="openCustomDishBtn">+ Add Custom Dish</button>
-            <button type="button" id="openProfileBtn">Profile &amp; Targets</button>
             <button type="button" id="suggestBtn">Suggest Meals</button>
             <button type="button" class="danger" id="clearDayBtn">Clear Day</button>
           </div>
@@ -1571,11 +1775,21 @@
           Type meals in plain English—for example: <em>"For lunch I had tomato curry (100g), white cooked rice (250g) and 2 eggs"</em> or <em>"Breakfast: 2 whole wheat rotis, 6 almonds, 2 walnuts, 2 figs, 200ml milk"</em>. Custom dishes you save are automatically recognized here too.
         </p>
         <div class="parser-form">
-          <textarea
-            id="quickTextInput"
-            rows="2"
-            placeholder="e.g. For lunch I had tomato curry (100g) and white cooked rice (250g) and 2 eggs"
-          ></textarea>
+          <div class="voice-input-wrap">
+            <textarea
+              id="quickTextInput"
+              rows="2"
+              placeholder="e.g. For lunch I had tomato curry (100g) and white cooked rice (250g) and 2 eggs"
+            ></textarea>
+            <button type="button" class="voice-btn" id="voiceInputBtn" aria-label="Speak to enter food" title="Speak food items">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </button>
+          </div>
           <div class="parser-controls">
             <select id="parserMealSelect" aria-label="Target meal slot">
               <option value="auto">Meal: Auto-Detect</option>
@@ -1896,6 +2110,50 @@
   <script>
     (function () {
       const STORAGE_KEY = "nutri90_tracker_v3_data";
+      const RETURNING_EMAILS_KEY = "nutri90_returning_emails_v1";
+
+      function getReturningEmails() {
+        try {
+          const raw = localStorage.getItem(RETURNING_EMAILS_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function markReturningEmail(email) {
+        if (!email) return;
+        const normalized = String(email).trim().toLowerCase();
+        if (!normalized) return;
+        const list = getReturningEmails();
+        if (!list.includes(normalized)) {
+          list.push(normalized);
+          try { localStorage.setItem(RETURNING_EMAILS_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+      }
+
+      function isReturningEmail(email) {
+        if (!email) return false;
+        return getReturningEmails().includes(String(email).trim().toLowerCase());
+      }
+
+      function updateLoginGreeting() {
+        const titleEl = document.getElementById("loginGateTitle");
+        const statusEl = document.getElementById("loginGateStatus");
+        const emailEl = document.getElementById("authEmailInput");
+        if (!titleEl || !statusEl) return;
+        const typedEmail = emailEl ? emailEl.value.trim().toLowerCase() : "";
+        const returningList = getReturningEmails();
+        const showWelcomeBack = typedEmail ? isReturningEmail(typedEmail) : returningList.length > 0;
+        if (showWelcomeBack) {
+          titleEl.textContent = "Welcome Back";
+          statusEl.textContent = "Sign in to access your private nutrition dashboard.";
+        } else {
+          titleEl.textContent = "Sign In to Nutri90 Tracker";
+          statusEl.textContent = "Sign in or create an account to open your private nutrition dashboard.";
+        }
+      }
 
       const FIREBASE_CONFIG = {
         apiKey: "AIzaSyB_ySNR8U3EMFaqQDcGuw0REXt9kdwcoFM",
@@ -2529,10 +2787,13 @@
 
           if (!user) {
             currentUser = null;
+            userProfile = null;
+            applyComputedTargets();
             auditDismissedForSession = false;
             inAuditReviewMode = false;
             state = { selectedDate: formatTodayISO(), days: {}, customFoods: {} };
             localStorage.removeItem(STORAGE_KEY);
+            updateLoginGreeting();
             if (loginGateEl) loginGateEl.style.display = "block";
             if (appShellEl) appShellEl.style.display = "none";
             if (mainNavEl) mainNavEl.style.display = "none";
@@ -2552,6 +2813,9 @@
           }
 
           currentUser = user;
+          userProfile = null;
+          applyComputedTargets();
+          if (user && user.email) markReturningEmail(user.email);
           clearAuthMessages();
           if (loginGateEl) loginGateEl.style.display = "none";
           if (appShellEl) appShellEl.style.display = "block";
@@ -3349,7 +3613,10 @@
 
       ["authEmailInput", "authPasswordInput"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener("input", clearAuthMessages);
+        if (el) el.addEventListener("input", () => {
+          clearAuthMessages();
+          if (id === "authEmailInput") updateLoginGreeting();
+        });
       });
 
       document.getElementById("authPasswordInput").addEventListener("keydown", (e) => {
@@ -3898,7 +4165,13 @@
           }
         });
       }
-      wireDrawerClick("dropdownProfileBtn", "openProfileBtn");
+      const ddProfBtn = document.getElementById("dropdownProfileBtn");
+      if (ddProfBtn) {
+        ddProfBtn.addEventListener("click", () => {
+          closeProfileDropdown();
+          openProfileModal();
+        });
+      }
       wireDrawerClick("dropdownSyncBtn", "syncNowBtn");
       wireDrawerClick("dropdownSignOutBtn", "signOutBtn");
 
@@ -3916,7 +4189,6 @@
         document.getElementById("profileModal").classList.add("open");
       }
 
-      document.getElementById("openProfileBtn").addEventListener("click", openProfileModal);
       document.getElementById("closeProfileBtn").addEventListener("click", () => {
         document.getElementById("profileModal").classList.remove("open");
       });
@@ -3999,6 +4271,68 @@
         });
       }
 
+      // ---- Speech-to-Text (Web Speech API) for Food Logging ----
+      const voiceBtn = document.getElementById("voiceInputBtn");
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (voiceBtn) {
+        if (!SpeechRec) {
+          voiceBtn.addEventListener("click", () => {
+            showStatus("Speech-to-text is not supported in this browser. Try Chrome or Edge.");
+          });
+        } else {
+          const recognition = new SpeechRec();
+          recognition.lang = "en-IN";
+          recognition.interimResults = false;
+          recognition.maxAlternatives = 1;
+          let isListening = false;
+
+          voiceBtn.addEventListener("click", () => {
+            if (isListening) {
+              recognition.stop();
+              return;
+            }
+            try {
+              recognition.start();
+            } catch (err) {
+              showStatus("Could not start microphone. Check browser mic permissions.");
+            }
+          });
+
+          recognition.onstart = () => {
+            isListening = true;
+            voiceBtn.classList.add("listening");
+            voiceBtn.setAttribute("aria-label", "Stop listening");
+            showStatus("Listening... speak your meal clearly.");
+          };
+
+          recognition.onresult = (event) => {
+            const transcript = event.results && event.results[0] && event.results[0][0]
+              ? event.results[0][0].transcript.trim()
+              : "";
+            if (transcript) {
+              const inputEl = document.getElementById("quickTextInput");
+              const existing = inputEl.value.trim();
+              inputEl.value = existing ? `${existing}, ${transcript}` : transcript;
+              inputEl.focus();
+              showStatus("Speech converted to text. Review it and click Parse Text for Review.");
+            }
+          };
+
+          recognition.onerror = (event) => {
+            if (event.error !== "no-speech" && event.error !== "aborted") {
+              showStatus("Microphone error: " + event.error);
+            }
+          };
+
+          recognition.onend = () => {
+            isListening = false;
+            voiceBtn.classList.remove("listening");
+            voiceBtn.setAttribute("aria-label", "Speak to enter food");
+          };
+        }
+      }
+
+      updateLoginGreeting();
       renderDailyView();
       initFirebaseSync();
     })();
