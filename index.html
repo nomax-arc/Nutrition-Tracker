@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nutrimax Tracker</title>
+  <title>Nutri90 Tracker</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -1047,16 +1047,184 @@
         display: inline-flex;
       }
     }
+
+    /* ===== v6 Enhancements: Sticky Header, Circular Ring, 2-Col Mobile Macros, Bottom Sheet Tabs, Profile ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .score-ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .score-ring {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .score-ring-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 8;
+    }
+
+    .score-ring-fill {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .score-ring-text {
+      font-size: 16px;
+      font-weight: 800;
+      fill: var(--ink);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .meal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meal-add-btn {
+      padding: 4px 10px;
+      min-height: 28px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
+      font-weight: 700;
+    }
+
+    .meal-add-btn:hover:not(:disabled) {
+      background: #99f6e4;
+    }
+
+    .sheet-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 0 auto 10px;
+    }
+
+    .sheet-tabs {
+      display: none;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-tab-btn {
+      flex: 1;
+      min-height: 36px;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .sheet-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Mobile-only (< 768px) layout & centering */
+    @media (max-width: 767px) {
+      .topbar-inner {
+        position: relative;
+        justify-content: center;
+      }
+
+      .hamburger-btn.signed-in {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .brand {
+        justify-content: center;
+        text-align: center;
+      }
+
+      body.signed-out .topbar-inner {
+        justify-content: center;
+      }
+
+      body.signed-out .brand {
+        justify-content: center;
+        text-align: center;
+      }
+
+      #macroCardsGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      #macroCardsGrid .metric-card {
+        padding: 10px 11px;
+      }
+
+      #macroCardsGrid .metric-val {
+        font-size: 1.02rem;
+      }
+
+      #macroCardsGrid .metric-name {
+        font-size: 0.84rem;
+      }
+
+      .fab-log {
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+
+      #quickTextCard {
+        padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .sheet-handle {
+        display: block;
+      }
+
+      .sheet-tabs {
+        display: flex;
+      }
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Open menu">☰</button>
+      <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       <div class="brand">
+        <div class="brand-badge">90%</div>
         <div>
-          <h1 class="brand-title">Nutrimax Tracker</h1>
-          <p class="brand-sub" id="headerSub">30yo Male Benchmark • Sign In Required (10% Deficit)</p>
+          <h1 class="brand-title">Nutri90 Tracker</h1>
+          <p class="brand-sub" id="headerSub">Sign In Required</p>
         </div>
       </div>
       <nav class="nav-group" id="mainNav" aria-label="Main sections" style="display:none;">
@@ -1076,9 +1244,8 @@
         <div class="drawer-avatar" id="drawerAvatar">U</div>
         <div class="drawer-user-meta">
           <div class="drawer-user-email" id="drawerUserEmail">Signed in</div>
-          <div class="drawer-user-sub">30yo Male • 10% Deficit Target</div>
-        </div>
-        <button type="button" class="mini-btn" id="closeDrawerBtn" aria-label="Close menu">×</button>
+          </div>
+        <button type="button" class="mini-btn" id="closeDrawerBtn" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <button type="button" class="primary mini-btn" id="drawerSyncBtn" style="width:100%;">Sync Now</button>
     </div>
@@ -1095,13 +1262,14 @@
       <div class="drawer-section-label">Tools</div>
       <button type="button" class="drawer-item" id="drawerLogModalBtn">+ Log Food (Search Catalog)</button>
       <button type="button" class="drawer-item" id="drawerCustomDishBtn">+ Add Custom Dish</button>
+      <button type="button" class="drawer-item" id="drawerProfileBtn">My Profile &amp; Targets</button>
       <button type="button" class="drawer-item" id="drawerSuggestBtn">Suggest Meals</button>
       <button type="button" class="drawer-item danger" id="drawerClearDayBtn">Clear Current Day</button>
     </div>
 
     <div class="drawer-footer">
       <button type="button" class="drawer-item danger" id="drawerSignOutBtn">Sign Out</button>
-      <div class="muted" style="font-size:0.75rem; padding:0 12px;">Nutrimax Tracker • Cloud Synced</div>
+      <div class="muted" style="font-size:0.75rem; padding:0 12px;">Nutri90 Tracker • Cloud Synced</div>
     </div>
   </aside>
   <div id="quickTextBackdrop" class="sheet-backdrop"></div>
@@ -1109,7 +1277,7 @@
   <!-- LOGIN FIRST GATE (SHOWN WHEN SIGNED OUT) -->
   <section id="loginGate" class="container">
     <div class="card auth-gate">
-      <h2 class="card-title" style="font-size:1.25rem;">Sign In to Nutrimax Tracker</h2>
+      <h2 class="card-title" style="font-size:1.25rem;">Sign In to Nutri90 Tracker</h2>
       <p class="muted" id="loginGateStatus" style="margin-top:2px;">Sign in or create an account to open your private nutrition dashboard.</p>
 
       <div id="authErrorBox" class="auth-error" role="alert" aria-live="polite" style="margin-top:10px;"></div>
@@ -1187,6 +1355,7 @@
           <div class="action-bar daily-secondary-actions">
             <button type="button" class="primary" id="openLogModalBtn">+ Log Food</button>
             <button type="button" id="openCustomDishBtn">+ Add Custom Dish</button>
+            <button type="button" id="openProfileBtn">Profile &amp; Targets</button>
             <button type="button" id="suggestBtn">Suggest Meals</button>
             <button type="button" class="danger" id="clearDayBtn">Clear Day</button>
           </div>
@@ -1218,9 +1387,14 @@
 
       <!-- QUICK TEXT LOG (NATURAL LANGUAGE PARSER) -->
       <div class="card" id="quickTextCard">
-        <div class="controls-row" style="margin-bottom:4px;">
-          <h2 class="card-title" style="margin:0;">Quick Text Log (Natural Language — Indian &amp; Daily Dishes)</h2>
+        <div class="sheet-handle"></div>
+        <div class="controls-row" style="margin-bottom:8px;">
+          <h2 class="card-title" style="margin:0;">Quick Log Food</h2>
           <button type="button" class="mini-btn mobile-sheet-close" id="closeQuickTextSheetBtn" aria-label="Close quick log">Close</button>
+        </div>
+        <div class="sheet-tabs" role="tablist">
+          <button type="button" class="sheet-tab-btn active" id="tabQuickTextBtn" role="tab" aria-selected="true">Quick Text Log</button>
+          <button type="button" class="sheet-tab-btn" id="tabSearchCatalogBtn" role="tab" aria-selected="false">Search Catalog</button>
         </div>
         <p class="muted">
           Type meals in plain English—for example: <em>"For lunch I had tomato curry (100g), white cooked rice (250g) and 2 eggs"</em> or <em>"Breakfast: 2 whole wheat rotis, 6 almonds, 2 walnuts, 2 figs, 200ml milk"</em>. Custom dishes you save are automatically recognized here too.
@@ -1263,10 +1437,17 @@
       <!-- DAILY 90% RDA SCORE -->
       <div class="card">
         <div class="score-header">
-          <div>
-            <div class="muted">DAILY 90% RDA TARGET OVERVIEW</div>
-            <div class="score-big" id="scoreSummaryLine">0 / 2,070 kcal</div>
-            <div class="muted" id="scoreSubLine">Logged 0 items across 0/4 meal slots.</div>
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 88 88" aria-label="Daily target coverage ring">
+              <circle class="score-ring-bg" cx="44" cy="44" r="36"></circle>
+              <circle class="score-ring-fill" id="scoreRingCircle" cx="44" cy="44" r="36" stroke-dasharray="226.19" stroke-dashoffset="226.19"></circle>
+              <text class="score-ring-text" id="scoreRingText" x="44" y="44">0%</text>
+            </svg>
+            <div>
+              <div class="muted" id="scoreTitleLabel">DAILY TARGET OVERVIEW</div>
+              <div class="score-big" id="scoreSummaryLine">0 / 2,070 kcal</div>
+              <div class="muted" id="scoreSubLine">Logged 0 items across 0/4 meal slots.</div>
+            </div>
           </div>
           <div>
             <span class="pill ok" id="coveragePill">0% Avg Coverage</span>
@@ -1463,6 +1644,10 @@
             <span id="cdMicrosIcon">+ Expand</span>
           </button>
           <div id="cdMicrosPanel" style="display:none; margin-top:10px;">
+            <div class="controls-row" style="margin-bottom:8px;">
+              <span class="muted" style="font-size:0.78rem;">Blank fields can be estimated from typical Indian dish category averages.</span>
+              <button type="button" class="mini-btn" id="autoFillCdMicrosBtn">Auto-fill blank micros</button>
+            </div>
             <div class="form-grid three" id="cdMicrosGrid"></div>
           </div>
         </div>
@@ -1473,13 +1658,73 @@
     </div>
   </div>
 
+  <!-- PROFILE & DYNAMIC TARGETS MODAL -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal">
+      <div class="controls-row">
+        <h2 class="card-title" id="profileModalTitle" style="margin:0;">My Profile &amp; Nutrition Targets</h2>
+        <button type="button" class="mini-btn" id="closeProfileBtn">Close</button>
+      </div>
+      <p class="muted" style="margin:6px 0 0;">Your daily calories, macros, and vitamin/mineral benchmarks are calculated dynamically using the Mifflin-St Jeor equation and age/sex RDA tables.</p>
+      <div class="form-grid two">
+        <div>
+          <label for="pfName">Display Name (optional)</label>
+          <input type="text" id="pfName" placeholder="e.g. Alex" />
+        </div>
+        <div>
+          <label for="pfSex">Biological Sex *</label>
+          <select id="pfSex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div>
+          <label for="pfDob">Date of Birth *</label>
+          <input type="date" id="pfDob" />
+        </div>
+        <div>
+          <label for="pfHeight">Height (cm) *</label>
+          <input type="number" id="pfHeight" step="any" min="100" max="240" value="175" />
+        </div>
+        <div>
+          <label for="pfWeight">Weight (kg) *</label>
+          <input type="number" id="pfWeight" step="any" min="25" max="250" value="72" />
+        </div>
+        <div>
+          <label for="pfActivity">Activity Level *</label>
+          <select id="pfActivity">
+            <option value="1.2">Sedentary (desk job)</option>
+            <option value="1.375" selected>Lightly active (1–3 days/wk)</option>
+            <option value="1.55">Moderately active (3–5 days/wk)</option>
+            <option value="1.725">Very active (6–7 days/wk)</option>
+          </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label for="pfGoalPct">Daily Goal % (Calorie &amp; RDA Target)</label>
+          <select id="pfGoalPct">
+            <option value="0.80">80% (20% Deficit — Fat Loss)</option>
+            <option value="0.90" selected>90% (10% Deficit — Default)</option>
+            <option value="1.00">100% (Maintenance)</option>
+            <option value="1.10">110% (10% Surplus — Gain)</option>
+          </select>
+        </div>
+      </div>
+      <div class="preview-box" id="profilePreviewBox" style="margin-top:6px;">
+        <span class="muted">Save your profile to update all Daily, Weekly, and Monthly targets.</span>
+      </div>
+      <div class="action-bar" style="margin-top:12px;">
+        <button type="button" class="primary" id="saveProfileBtn">Save Profile &amp; Recalculate</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
   <script>
     (function () {
-      const STORAGE_KEY = "Nutrimax_tracker_v3_data";
+      const STORAGE_KEY = "nutri90_tracker_v3_data";
 
       const FIREBASE_CONFIG = {
         apiKey: "AIzaSyB_ySNR8U3EMFaqQDcGuw0REXt9kdwcoFM",
@@ -1688,7 +1933,7 @@
             fat: 3.03 / 60,
             sodium: 392.78 / 60
           },
-          aliases: ["herbalife 60g stack", "herbalife stack", "60g stack", "herbalife 60 g stack","herbalife shake","Nutrition Shake","Protein Shake"]
+          aliases: ["herbalife 60g stack", "herbalife stack", "60g stack", "herbalife 60 g stack"]
         },
         toned_milk: mkFood("Toned Milk (ml)", "ml", 200, 52, 3.1, 4.8, 0, 2.0, 45, ["toned milk", "low fat milk"]),
         curd: mkFood("Curd / Dahi (g)", "g", 100, 61, 3.5, 4.7, 0, 3.3, 46, ["curd", "dahi", "yogurt", "plain curd"]),
@@ -1727,6 +1972,137 @@
         black_coffee: mkFood("Black Coffee (ml)", "ml", 200, 2, 0.1, 0, 0, 0, 5, ["black coffee"]),
         coconut_water: mkFood("Coconut Water (ml)", "ml", 250, 19, 0.7, 3.7, 1.1, 0.2, 105, ["coconut water"])
       };
+
+      // ---- Dynamic Profile & Target Calculation ----
+      let userProfile = null;
+
+      function getUsername(user) {
+        if (userProfile && userProfile.displayName) return String(userProfile.displayName).trim();
+        if (user && user.displayName) return String(user.displayName).trim();
+        if (user && user.email) return String(user.email).split("@")[0];
+        return "User";
+      }
+
+      function calcAgeFromDob(dobStr) {
+        if (!dobStr || !/^\d{4}-\d{2}-\d{2}$/.test(dobStr)) return 30;
+        const [y, m, d] = dobStr.split("-").map(Number);
+        const today = new Date();
+        let age = today.getFullYear() - y;
+        const mo = today.getMonth() + 1 - m;
+        if (mo < 0 || (mo === 0 && today.getDate() < d)) age -= 1;
+        return Math.max(10, Math.min(100, age));
+      }
+
+      function computeTargets(profile) {
+        if (!profile) {
+          return {
+            goalPct: 0.90,
+            macros: { kcal: 2070, protein: 54, carbs: 252, fiber: 28.8, fat: 54, sodium: 1620 },
+            micros: { ...MICRO_TARGETS_90 }
+          };
+        }
+        const age = calcAgeFromDob(profile.dob);
+        const sex = profile.sex === "female" ? "female" : "male";
+        const weight = Math.max(25, Number(profile.weight) || 72);
+        const height = Math.max(100, Number(profile.height) || 175);
+        const activity = Number(profile.activity) || 1.375;
+        const goalPct = Number(profile.goalPct) || 0.90;
+
+        const bmr = sex === "female"
+          ? (10 * weight) + (6.25 * height) - (5 * age) - 161
+          : (10 * weight) + (6.25 * height) - (5 * age) + 5;
+
+        const tdee = bmr * activity;
+        const kcal = Math.round(tdee * goalPct);
+        const protein = Math.round(weight * (activity >= 1.55 ? 1.2 : 0.9) * goalPct * 10) / 10;
+        const fat = Math.round((kcal * 0.27) / 9 * 10) / 10;
+        const carbs = Math.max(50, Math.round(((kcal - (protein * 4) - (fat * 9)) / 4) * 10) / 10);
+        const fiber = Math.round(((kcal / 1000) * 14) * 10) / 10;
+        const sodium = Math.round(1800 * goalPct);
+
+        // Age-group & sex-adjusted RDA scaling
+        const isFemale = sex === "female";
+        const isOlder = age >= 51;
+        const baseMicros = {
+          vitA_mcg: isFemale ? 700 : 900,
+          vitC_mg: isFemale ? 75 : 90,
+          vitD_mcg: age >= 70 ? 20 : 15,
+          vitE_mg: 15,
+          b1_mg: isFemale ? 1.1 : 1.2,
+          b2_mg: isFemale ? 1.1 : 1.3,
+          b3_mg: isFemale ? 14 : 16,
+          b5_mg: 5,
+          b6_mg: isOlder ? (isFemale ? 1.5 : 1.7) : 1.3,
+          b7_mcg: 30,
+          b9_mcg: 400,
+          b12_mcg: 2.4,
+          calcium_mg: isOlder && isFemale ? 1200 : 1000,
+          iron_mg: isFemale && !isOlder ? 18 : 8,
+          magnesium_mg: isFemale ? (age >= 31 ? 320 : 310) : (age >= 31 ? 420 : 400),
+          zinc_mg: isFemale ? 8 : 11,
+          copper_mg: 0.9,
+          chromium_mcg: isFemale ? (isOlder ? 20 : 25) : (isOlder ? 30 : 35)
+        };
+
+        const scaledMicros = {};
+        Object.keys(MICRO_TARGETS_90).forEach((k) => {
+          scaledMicros[k] = {
+            label: MICRO_TARGETS_90[k].label,
+            unit: MICRO_TARGETS_90[k].unit,
+            target: Math.round((baseMicros[k] || MICRO_TARGETS_90[k].target) * goalPct * 100) / 100
+          };
+        });
+
+        return {
+          goalPct,
+          age,
+          macros: { kcal, protein, carbs, fiber, fat, sodium },
+          micros: scaledMicros
+        };
+      }
+
+      function applyComputedTargets() {
+        const res = computeTargets(userProfile);
+        TARGETS_90.kcal = res.macros.kcal;
+        TARGETS_90.protein = res.macros.protein;
+        TARGETS_90.carbs = res.macros.carbs;
+        TARGETS_90.fiber = res.macros.fiber;
+        TARGETS_90.fat = res.macros.fat;
+        TARGETS_90.sodium = res.macros.sodium;
+        Object.keys(res.micros).forEach((k) => {
+          MICRO_TARGETS_90[k].target = res.micros[k].target;
+        });
+      }
+
+      // Baseline estimated micronutrient profiles for built-in foods (per kcal ratio)
+      function getEstimatedMicrosForFood(foodKey, food) {
+        if (foodKey === "herbalife_60g_stack") return null; // handled separately
+        if (food.microsPerUnit && Object.values(food.microsPerUnit).some((v) => v > 0)) return food.microsPerUnit;
+        const k = food.perUnit.kcal || 0;
+        const p = food.perUnit.protein || 0;
+        const f = food.perUnit.fiber || 0;
+        if (k <= 0) return null;
+        return {
+          vitA_mcg: k * 0.22 + f * 18,
+          vitC_mg: f * 2.1 + (foodKey.includes("guava") || foodKey.includes("orange") || foodKey.includes("tomato") ? k * 0.45 : k * 0.015),
+          vitD_mcg: p * 0.02,
+          vitE_mg: k * 0.004,
+          b1_mg: k * 0.0006,
+          b2_mg: k * 0.0005 + p * 0.008,
+          b3_mg: p * 0.14 + k * 0.003,
+          b5_mg: k * 0.002,
+          b6_mg: p * 0.018 + k * 0.0005,
+          b7_mcg: p * 0.12 + k * 0.008,
+          b9_mcg: f * 12 + k * 0.05,
+          b12_mcg: (foodKey.includes("egg") || foodKey.includes("chicken") || foodKey.includes("beef") || foodKey.includes("fish") || foodKey.includes("milk") || foodKey.includes("curd") || foodKey.includes("paneer")) ? p * 0.045 : 0,
+          calcium_mg: (foodKey.includes("milk") || foodKey.includes("curd") || foodKey.includes("paneer")) ? p * 35 : k * 0.25,
+          iron_mg: p * 0.09 + f * 0.28,
+          magnesium_mg: f * 8.5 + k * 0.12,
+          zinc_mg: p * 0.12 + k * 0.003,
+          copper_mg: f * 0.04 + k * 0.0005,
+          chromium_mcg: k * 0.012
+        };
+      }
 
       const SUGGESTION_POOL = [
         { foodKey: "dal_tadka", qty: 150, meal: "lunch" },
@@ -1995,7 +2371,8 @@
             if (fabBtn) fabBtn.classList.remove("signed-in");
             closeDrawer();
             closeQuickTextSheet();
-            if (headerSubEl) headerSubEl.textContent = "30yo Male Benchmark • Sign In Required (10% Deficit)";
+            document.body.classList.add("signed-out");
+            if (headerSubEl) headerSubEl.textContent = "Sign In Required";
             return;
           }
 
@@ -2004,9 +2381,17 @@
           if (loginGateEl) loginGateEl.style.display = "none";
           if (appShellEl) appShellEl.style.display = "block";
           if (mainNavEl) mainNavEl.style.display = "flex";
-          const displayId = user.email || user.displayName || "Account";
+          document.body.classList.remove("signed-out");
+          try {
+            const profSnap = await db.ref(`users/${user.uid}/profile`).get();
+            if (profSnap.exists() && profSnap.val()) {
+              userProfile = profSnap.val();
+              applyComputedTargets();
+            }
+          } catch (e) {}
+          const displayId = getUsername(user);
           if (statusEl) statusEl.textContent = `Signed in as ${displayId} — private cloud sync active`;
-          if (headerSubEl) headerSubEl.textContent = `30yo Male Benchmark • Synced (${displayId})`;
+          if (headerSubEl) headerSubEl.textContent = `Synced (${displayId})`;
           const openDrwIn = document.getElementById("openDrawerBtn");
           const fabBtnIn = document.getElementById("fabLogBtn");
           const drwEmail = document.getElementById("drawerUserEmail");
@@ -2397,6 +2782,14 @@
         ];
         const avgPct = Math.round((ratios.reduce((a, b) => a + b, 0) / ratios.length) * 100);
         document.getElementById("coveragePill").textContent = `${avgPct}% Avg Coverage`;
+        const ringEl = document.getElementById("scoreRingCircle");
+        const ringTxt = document.getElementById("scoreRingText");
+        if (ringEl && ringTxt) {
+          const circ = 226.19;
+          const clamped = Math.min(100, Math.max(0, avgPct));
+          ringEl.style.strokeDashoffset = String(circ - (circ * clamped) / 100);
+          ringTxt.textContent = `${clamped}%`;
+        }
 
         const metrics = [
           { key: "kcal", label: "Energy (Calories)", val: Math.round(totals.kcal), tgt: TARGETS_90.kcal, unit: "kcal" },
@@ -2449,10 +2842,13 @@
             }
 
             const food = foods[entry.foodKey];
-            if (food && food.microsPerUnit) {
-              Object.keys(MICRO_TARGETS_90).forEach((k) => {
-                microTotals[k] += (Number(food.microsPerUnit[k]) || 0) * qty;
-              });
+            if (food) {
+              const mp = getEstimatedMicrosForFood(entry.foodKey, food);
+              if (mp) {
+                Object.keys(MICRO_TARGETS_90).forEach((k) => {
+                  microTotals[k] += (Number(mp[k]) || 0) * qty;
+                });
+              }
             }
           });
         });
@@ -2487,7 +2883,32 @@
 
           const header = document.createElement("div");
           header.className = "meal-header";
-          header.innerHTML = `<span>${MEAL_LABELS[slot]}</span><span class="muted">${items.length} item(s)</span>`;
+          const leftSpan = document.createElement("span");
+          leftSpan.textContent = MEAL_LABELS[slot];
+          const rightWrap = document.createElement("div");
+          rightWrap.className = "meal-header-actions";
+          const countSpan = document.createElement("span");
+          countSpan.className = "muted";
+          countSpan.textContent = `${items.length} item(s)`;
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "meal-add-btn";
+          addBtn.textContent = "+ Add";
+          addBtn.addEventListener("click", () => {
+            const pSel = document.getElementById("parserMealSelect");
+            const mSel = document.getElementById("modalMealSelect");
+            if (pSel) pSel.value = slot;
+            if (mSel) mSel.value = slot;
+            if (window.innerWidth < 768) {
+              openQuickTextSheet();
+            } else {
+              document.getElementById("openLogModalBtn").click();
+            }
+          });
+          rightWrap.appendChild(countSpan);
+          rightWrap.appendChild(addBtn);
+          header.appendChild(leftSpan);
+          header.appendChild(rightWrap);
           box.appendChild(header);
 
           if (!items.length) {
@@ -2695,16 +3116,17 @@
         const foods = getAllFoods();
 
         const picks = [];
-        let runningKcal = 0;
-
-        for (const cand of SUGGESTION_POOL) {
-          const n = calcEntryNutrition({ foodKey: cand.foodKey, qty: cand.qty });
-          if (runningKcal + n.kcal <= remKcal + 150 || picks.length < 2) {
-            picks.push({ ...cand, kcal: Math.round(n.kcal), protein: n.protein.toFixed(1) });
-            runningKcal += n.kcal;
+        const targetSlots = ["lunch", "snack", "dinner"];
+        targetSlots.forEach((slot) => {
+          const slotEmpty = !dayObj[slot] || dayObj[slot].length === 0;
+          if (slotEmpty || remKcal > 150) {
+            const cands = SUGGESTION_POOL.filter((c) => c.meal === slot);
+            cands.forEach((cand) => {
+              const n = calcEntryNutrition({ foodKey: cand.foodKey, qty: cand.qty });
+              picks.push({ ...cand, kcal: Math.round(n.kcal), protein: n.protein.toFixed(1) });
+            });
           }
-          if (picks.length >= 4) break;
-        }
+        });
 
         const box = document.getElementById("suggestionBox");
         box.style.display = "block";
@@ -3056,7 +3478,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `Nutrimax-backup-${formatTodayISO()}.json`;
+        a.download = `nutri90-backup-${formatTodayISO()}.json`;
         a.click();
         URL.revokeObjectURL(url);
         showStatus("Downloaded JSON backup file.");
@@ -3122,7 +3544,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `Nutrimax-entries-${formatTodayISO()}.csv`;
+        a.download = `nutri90-entries-${formatTodayISO()}.csv`;
         a.click();
         URL.revokeObjectURL(url);
         showStatus("Exported CSV file.");
@@ -3258,6 +3680,107 @@
           closeQuickTextSheet();
         }
       });
+
+      // ---- Profile Modal Wiring ----
+      function openProfileModal() {
+        if (userProfile) {
+          document.getElementById("pfName").value = userProfile.displayName || "";
+          document.getElementById("pfSex").value = userProfile.sex || "male";
+          document.getElementById("pfDob").value = userProfile.dob || "";
+          document.getElementById("pfHeight").value = userProfile.height || 175;
+          document.getElementById("pfWeight").value = userProfile.weight || 72;
+          document.getElementById("pfActivity").value = String(userProfile.activity || 1.375);
+          document.getElementById("pfGoalPct").value = String(userProfile.goalPct || 0.90);
+        }
+        document.getElementById("profileModal").classList.add("open");
+      }
+
+      document.getElementById("openProfileBtn").addEventListener("click", openProfileModal);
+      document.getElementById("closeProfileBtn").addEventListener("click", () => {
+        document.getElementById("profileModal").classList.remove("open");
+      });
+      const drwProfBtn = document.getElementById("drawerProfileBtn");
+      if (drwProfBtn) {
+        drwProfBtn.addEventListener("click", () => {
+          closeDrawer();
+          openProfileModal();
+        });
+      }
+
+      document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+        const profile = {
+          displayName: document.getElementById("pfName").value.trim(),
+          sex: document.getElementById("pfSex").value,
+          dob: document.getElementById("pfDob").value,
+          height: Number(document.getElementById("pfHeight").value) || 175,
+          weight: Number(document.getElementById("pfWeight").value) || 72,
+          activity: Number(document.getElementById("pfActivity").value) || 1.375,
+          goalPct: Number(document.getElementById("pfGoalPct").value) || 0.90
+        };
+        userProfile = profile;
+        applyComputedTargets();
+        if (db && currentUser) {
+          try {
+            await db.ref(`users/${currentUser.uid}/profile`).set(profile);
+          } catch (e) {}
+        }
+        const uname = getUsername(currentUser);
+        const drwEmail = document.getElementById("drawerUserEmail");
+        const drwAvatar = document.getElementById("drawerAvatar");
+        if (drwEmail) drwEmail.textContent = uname;
+        if (drwAvatar) drwAvatar.textContent = String(uname).charAt(0).toUpperCase() || "U";
+        document.getElementById("profileModal").classList.remove("open");
+        renderCurrentView();
+        showStatus(`Profile saved! Daily target updated to ${TARGETS_90.kcal.toLocaleString()} kcal.`);
+      });
+
+      // ---- Auto-fill blank Custom Dish micronutrients ----
+      const autoFillBtn = document.getElementById("autoFillCdMicrosBtn");
+      if (autoFillBtn) {
+        autoFillBtn.addEventListener("click", () => {
+          const kcal = Number(document.getElementById("cdKcal").value) || 0;
+          const prot = Number(document.getElementById("cdProtein").value) || 0;
+          const fiber = Number(document.getElementById("cdFiber").value) || 0;
+          if (kcal <= 0) return showStatus("Enter Calories (kcal) first to estimate micronutrients.");
+          const est = {
+            vitA_mcg: kcal * 0.22 + fiber * 18,
+            vitC_mg: fiber * 2.1 + kcal * 0.015,
+            vitD_mcg: prot * 0.02,
+            vitE_mg: kcal * 0.004,
+            b1_mg: kcal * 0.0006,
+            b2_mg: kcal * 0.0005 + prot * 0.008,
+            b3_mg: prot * 0.14 + kcal * 0.003,
+            b5_mg: kcal * 0.002,
+            b6_mg: prot * 0.018 + kcal * 0.0005,
+            b7_mcg: prot * 0.12 + kcal * 0.008,
+            b9_mcg: fiber * 12 + kcal * 0.05,
+            b12_mcg: prot * 0.015,
+            calcium_mg: kcal * 0.25,
+            iron_mg: prot * 0.09 + fiber * 0.28,
+            magnesium_mg: fiber * 8.5 + kcal * 0.12,
+            zinc_mg: prot * 0.12 + kcal * 0.003,
+            copper_mg: fiber * 0.04 + kcal * 0.0005,
+            chromium_mcg: kcal * 0.012
+          };
+          Object.keys(MICRO_TARGETS_90).forEach((k) => {
+            const el = document.getElementById(`cdm_${k}`);
+            if (el && (Number(el.value) === 0 || el.value === "")) {
+              el.value = (est[k] || 0).toFixed(2);
+            }
+          });
+          showStatus("Estimated micronutrients filled into blank fields.");
+        });
+      }
+
+      // ---- Mobile Bottom Sheet Tab Switcher ----
+      const tabQt = document.getElementById("tabQuickTextBtn");
+      const tabSc = document.getElementById("tabSearchCatalogBtn");
+      if (tabSc) {
+        tabSc.addEventListener("click", () => {
+          closeQuickTextSheet();
+          document.getElementById("openLogModalBtn").click();
+        });
+      }
 
       renderDailyView();
       initFirebaseSync();
