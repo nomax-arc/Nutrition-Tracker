@@ -1553,10 +1553,104 @@
       background: rgba(255, 255, 255, 0.55);
     }
 
-    .auth-seg-btn.active {
+    .auth-seg-btn.active,
+    .auth-seg-btn.active:hover,
+    .auth-seg-btn.active:focus,
+    .auth-seg-btn.active:focus-visible,
+    .auth-seg-btn.active:active {
       background: var(--primary);
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+    }
+
+    /* Reserved confirm-password slot for consistent card height on toggle */
+    .confirm-password-slot {
+      min-height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    #confirmPasswordGroup.is-hidden {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Single-viewport mobile login & duplicate title removal (< 768px) */
+    @media (max-width: 767px) {
+      body.signed-out {
+        height: 100dvh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      body.signed-out .topbar {
+        flex-shrink: 0;
+        padding: 10px 14px;
+      }
+
+      body.signed-out #loginGate {
+        flex: 1;
+        min-height: 0;
+        margin: 10px auto 12px;
+        padding: 0 12px;
+        width: 100%;
+        display: flex;
+        align-items: stretch;
+        overflow: hidden;
+      }
+
+      body.signed-out .login-split {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border-radius: 18px;
+      }
+
+      body.signed-out .login-hero {
+        min-height: 112px;
+        height: 112px;
+        flex-shrink: 0;
+        padding: 14px 16px;
+      }
+
+      body.signed-out .login-pane-brand {
+        display: none;
+      }
+
+      body.signed-out .login-form-pane {
+        flex: 1;
+        min-height: 0;
+        padding: 16px 18px;
+        justify-content: center;
+      }
+
+      body.signed-out .auth-segmented {
+        margin-bottom: 12px;
+      }
+
+      body.signed-out .login-form-pane .auth-form-stack {
+        gap: 9px;
+      }
+
+      body.signed-out .auth-input-wrap input {
+        min-height: 40px;
+      }
+
+      body.signed-out .confirm-password-slot {
+        min-height: 58px;
+      }
+
+      body.signed-out .auth-primary-cta {
+        min-height: 42px;
+      }
+
+      body.signed-out .auth-google-clean {
+        min-height: 40px;
+      }
     }
 
     .auth-field {
@@ -1800,7 +1894,8 @@
             </div>
           </div>
 
-          <div class="auth-field" id="confirmPasswordGroup" style="display:none;">
+          <div class="confirm-password-slot">
+            <div class="auth-field is-hidden" id="confirmPasswordGroup">
             <label for="authConfirmPasswordInput">Confirm password</label>
             <div class="auth-input-wrap has-toggle">
               <span class="auth-input-icon" aria-hidden="true">
@@ -1821,6 +1916,7 @@
                 </svg>
               </button>
             </div>
+          </div>
           </div>
 
           <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
@@ -2917,7 +3013,7 @@
           tabUp.classList.toggle("active", isSignUp);
           tabUp.setAttribute("aria-selected", String(isSignUp));
         }
-        if (confirmGroup) confirmGroup.style.display = isSignUp ? "flex" : "none";
+        if (confirmGroup) confirmGroup.classList.toggle("is-hidden", !isSignUp);
         if (forgotBtn) forgotBtn.style.display = isSignUp ? "none" : "inline-block";
         if (submitLabel) submitLabel.textContent = isSignUp ? "Create Account" : "Sign In";
         if (passInput) passInput.setAttribute("autocomplete", isSignUp ? "new-password" : "current-password");
