@@ -1400,116 +1400,10 @@
 
     @media (min-width: 768px) {
       .login-split {
-        grid-template-columns: 1.08fr 0.92fr;
-        min-height: 580px;
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
       }
-    }
-
-    .login-hero {
-      position: relative;
-      isolation: isolate;
-      background: #062825;
-      color: #f8fafc;
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      overflow: hidden;
-    }
-
-    .login-hero::before {
-      content: "";
-      position: absolute;
-      inset: -14px;
-      z-index: -1;
-      background: url("./assets/login-hero=web.png") center / cover no-repeat;
-      filter: blur(5px) saturate(1.05);
-      transform: scale(1.04);
-    }
-
-    .login-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        145deg,
-        rgba(6, 40, 37, 0.72) 0%,
-        rgba(15, 76, 69, 0.62) 55%,
-        rgba(11, 19, 36, 0.80) 100%
-      );
-    }
-
-    @media (min-width: 768px) {
-      .login-hero {
-        padding: 36px 34px;
-      }
-    }
-
-    .login-hero-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-
-    .login-hero-badge {
-      background: #14b8a6;
-      color: #062825;
-      font-weight: 900;
-      font-size: 0.92rem;
-      padding: 6px 10px;
-      border-radius: 11px;
-    }
-
-    .login-hero-title {
-      margin: 0;
-      font-size: 1.65rem;
-      line-height: 1.18;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    @media (min-width: 768px) {
-      .login-hero-title {
-        font-size: 2.15rem;
-      }
-    }
-
-    .login-hero-sub {
-      margin: 10px 0 0;
-      color: #ccfbf1;
-      font-size: 0.94rem;
-      max-width: 400px;
-    }
-
-    .login-hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .hero-glass-card {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 14px;
-      padding: 12px 10px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .hero-glass-val {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .hero-glass-label {
-      font-size: 0.72rem;
-      color: #cbd5e1;
-      margin-top: 2px;
     }
 
     .login-form-pane {
@@ -1610,50 +1504,8 @@
       body.signed-out .login-split {
         height: 100%;
         min-height: 0;
-        grid-template-rows: minmax(118px, 28dvh) 1fr;
         border-radius: 18px;
         box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-      }
-
-      body.signed-out .login-hero {
-        padding: 12px 14px;
-        gap: 6px;
-        justify-content: space-between;
-      }
-
-      body.signed-out .login-hero-brand {
-        font-size: 0.9rem;
-      }
-
-      body.signed-out .login-hero-badge {
-        padding: 3px 7px;
-        font-size: 0.78rem;
-      }
-
-      body.signed-out .login-hero-title {
-        font-size: 1.15rem;
-        line-height: 1.12;
-      }
-
-      body.signed-out .login-hero-sub {
-        display: none;
-      }
-
-      body.signed-out .login-hero-stats {
-        gap: 6px;
-      }
-
-      body.signed-out .hero-glass-card {
-        padding: 6px 8px;
-        border-radius: 10px;
-      }
-
-      body.signed-out .hero-glass-val {
-        font-size: 0.88rem;
-      }
-
-      body.signed-out .hero-glass-label {
-        font-size: 0.65rem;
       }
 
       body.signed-out .login-form-pane {
