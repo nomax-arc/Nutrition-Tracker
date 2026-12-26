@@ -35,11 +35,30 @@
       -webkit-text-size-adjust: 100%;
     }
 
+    /* Light-blue/teal radial ambient backdrop for the login gate */
+    body.signed-out {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.18), transparent 45%),
+        linear-gradient(180deg, #eef7f9 0%, #f4f8fb 55%, #eaf4f7 100%);
+      min-height: 100dvh;
+    }
+
     .topbar {
       background: #0b1324;
       color: #f8fafc;
       padding: 14px 16px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    body.signed-out .topbar {
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    body.signed-out .brand-sub {
+      color: var(--muted);
     }
 
     .topbar-inner {
@@ -2186,7 +2205,6 @@
         appId: "1:604405485651:web:c446c48536cddeb77876a6"
       };
 
-      // 90% RDA benchmarks (30yo male baseline: 100% = 2300 kcal, 60g protein, 280g carbs, 32g fiber, 60g fat, 1800mg sodium)
       const TARGETS_90 = {
         kcal: 2070,
         protein: 54,
@@ -2245,9 +2263,6 @@
         chromium_mcg: 16
       };
 
-      // Compact helper to build built-in catalog items concisely
-      // For unit === "g" or "ml", values passed are per 100g / 100ml and normalized to per-1g / per-1ml.
-      // For unit === "unit", values passed are per 1 unit.
       function mkFood(name, unit, defaultQty, kcal, protein, carbs, fiber, fat, sodium, aliases) {
         const div = (unit === "g" || unit === "ml") ? 100 : 1;
         return {
@@ -2266,9 +2281,7 @@
         };
       }
 
-      // Broad Indian & Everyday Staple Catalog (excludes mutton and chia seeds)
       const BASE_FOODS = {
-        // --- Breads & Rotis ---
         whole_wheat_roti: mkFood("Whole Wheat Roti (medium)", "unit", 2, 104, 3.4, 19.5, 2.2, 1.3, 95, ["whole wheat roti", "whole wheat rotis", "wheat roti", "wheat rotis", "roti", "rotis", "chapati", "chapatis", "phulka", "phulkas"]),
         jowar_roti: mkFood("Jowar Roti / Bhakri", "unit", 2, 110, 3.1, 22, 3.0, 0.9, 60, ["jowar roti", "jowar rotis", "jowar bhakri", "bhakri"]),
         ragi_roti: mkFood("Ragi Roti", "unit", 2, 115, 2.6, 22.5, 3.5, 1.2, 65, ["ragi roti", "ragi rotis"]),
@@ -2283,8 +2296,6 @@
         bhatura: mkFood("Bhatura", "unit", 1, 260, 5.8, 32, 1.5, 12.0, 350, ["bhatura", "bhature"]),
         brown_bread: mkFood("Whole Wheat Bread Slice", "unit", 2, 72, 2.8, 12.8, 1.9, 1.0, 130, ["brown bread", "whole wheat bread", "bread slice", "bread"]),
         white_bread: mkFood("White Bread Slice", "unit", 2, 75, 2.4, 14.2, 0.7, 0.9, 140, ["white bread", "toast"]),
-
-        // --- South Indian Breakfast ---
         idli: mkFood("Idli (steamed rice cake)", "unit", 3, 58, 1.8, 12.0, 0.8, 0.2, 85, ["idli", "idlis", "idly"]),
         plain_dosa: mkFood("Plain Dosa", "unit", 1, 133, 3.0, 22, 1.2, 3.5, 190, ["plain dosa", "dosa", "dosas"]),
         masala_dosa: mkFood("Masala Dosa", "unit", 1, 250, 5.0, 38, 3.2, 8.5, 420, ["masala dosa"]),
@@ -2297,8 +2308,6 @@
         poha: mkFood("Kanda Poha (g)", "g", 200, 130, 2.6, 22, 1.6, 3.6, 270, ["kanda poha", "poha"]),
         ragi_malt: mkFood("Ragi Malt / Ambali (ml)", "ml", 250, 62, 1.8, 12.5, 1.4, 0.5, 45, ["ragi malt", "ragi ambali", "ragi porridge"]),
         oats_porridge: mkFood("Oats Porridge (g)", "g", 200, 72, 2.6, 12, 1.8, 1.4, 35, ["oats porridge", "oats", "oatmeal"]),
-
-        // --- Rice Dishes ---
         cooked_rice: mkFood("White Cooked Rice (g)", "g", 200, 130, 2.7, 28.2, 0.4, 0.3, 2, ["white cooked rice", "cooked white rice", "cooked rice", "white rice", "steamed rice", "rice"]),
         brown_rice: mkFood("Brown Cooked Rice (g)", "g", 200, 112, 2.6, 23.5, 1.8, 0.9, 5, ["brown cooked rice", "brown rice"]),
         lemon_rice: mkFood("Lemon Rice with Groundnuts (g)", "g", 200, 165, 3.8, 24, 1.8, 6.0, 220, ["lemon rice", "groundnut lemon rice", "chitranna"]),
@@ -2315,8 +2324,6 @@
         fried_rice_veg: mkFood("Veg Fried Rice (g)", "g", 200, 168, 3.4, 27, 1.8, 5.0, 410, ["veg fried rice", "fried rice"]),
         fried_rice_egg: mkFood("Egg Fried Rice (g)", "g", 200, 182, 6.2, 26, 1.5, 6.0, 420, ["egg fried rice"]),
         fried_rice_chicken: mkFood("Chicken Fried Rice (g)", "g", 200, 195, 9.5, 25, 1.4, 6.5, 440, ["chicken fried rice"]),
-
-        // --- Vegetable Curries & Sabzis ---
         tomato_curry: mkFood("Tomato Curry / Tamatar Sabzi (g)", "g", 100, 92, 1.6, 8.5, 2.1, 5.8, 320, ["tomato curry", "tamatar curry", "tamatar sabzi", "tomato sabzi", "tomato gravy"]),
         bhindi_fry: mkFood("Bhindi Fry / Okra Sabzi (g)", "g", 150, 110, 2.2, 9.5, 3.5, 7.2, 280, ["bhindi fry", "bhindi masala", "bhindi", "okra curry", "okra fry", "ladies finger"]),
         aloo_gobi: mkFood("Aloo Gobi (g)", "g", 150, 118, 2.6, 14, 2.8, 5.8, 310, ["aloo gobi", "gobi aloo", "gobi curry", "cauliflower curry"]),
@@ -2338,8 +2345,6 @@
         mushroom_masala: mkFood("Mushroom Masala (g)", "g", 150, 112, 3.6, 7.5, 2.2, 7.6, 350, ["mushroom masala", "mushroom curry"]),
         kadai_veg: mkFood("Veg Kadai (g)", "g", 150, 122, 3.0, 11.0, 3.2, 7.4, 340, ["veg kadai", "kadai veg"]),
         drumstick_curry: mkFood("Drumstick / Munakkaya Curry (g)", "g", 150, 85, 2.2, 8.5, 2.8, 4.5, 290, ["drumstick curry", "munakkaya curry"]),
-
-        // --- Dals, Sambar & Legumes ---
         dal_tadka: mkFood("Dal Tadka (g)", "g", 150, 118, 6.2, 14.5, 3.8, 3.8, 280, ["dal tadka", "yellow dal", "toor dal", "pappu", "dal fry", "dal", "lentil curry"]),
         dal_makhani: mkFood("Dal Makhani (g)", "g", 150, 168, 6.4, 16.5, 4.2, 8.5, 360, ["dal makhani"]),
         moong_dal: mkFood("Moong Dal Curry (g)", "g", 150, 105, 6.5, 14.0, 3.4, 2.5, 240, ["moong dal", "pesara pappu"]),
@@ -2351,8 +2356,6 @@
         tomato_dal: mkFood("Tomato Dal / Tomato Pappu (g)", "g", 150, 108, 5.6, 14.2, 3.6, 3.1, 270, ["tomato dal", "tomato pappu"]),
         black_chana: mkFood("Black Chana Curry (g)", "g", 150, 145, 7.2, 20.0, 6.0, 4.0, 320, ["black chana", "kala chana"]),
         lobia_curry: mkFood("Lobia / Black-Eyed Pea Curry (g)", "g", 150, 125, 6.0, 17.5, 4.5, 3.5, 290, ["lobia curry", "lobia", "alasandalu"]),
-
-        // --- Eggs, Chicken, Beef & Fish (NO Mutton) ---
         egg: mkFood("Boiled / Whole Egg", "unit", 2, 72, 6.3, 0.4, 0, 4.8, 71, ["boiled egg", "boiled eggs", "whole egg", "whole eggs", "egg", "eggs", "anda"]),
         egg_omelette: mkFood("Egg Omelette (2 eggs)", "unit", 1, 185, 13.0, 1.8, 0.4, 14.0, 260, ["egg omelette", "omelette", "omelet"]),
         egg_bhurji: mkFood("Egg Bhurji (g)", "g", 150, 175, 11.2, 3.5, 0.8, 13.0, 340, ["egg bhurji", "scrambled egg"]),
@@ -2368,8 +2371,6 @@
         fish_curry: mkFood("Fish Curry (g)", "g", 150, 145, 16.2, 4.2, 0.8, 7.0, 320, ["fish curry", "chepala pulusu"]),
         fish_fry: mkFood("Fish Fry (g)", "g", 120, 205, 19.5, 5.2, 0.4, 11.8, 340, ["fish fry", "fried fish", "fish"]),
         prawns_curry: mkFood("Prawns Curry / Masala (g)", "g", 150, 135, 16.5, 4.5, 0.6, 5.5, 380, ["prawns curry", "prawn curry", "prawns fry", "prawns", "shrimp"]),
-
-        // --- Dairy & Nuts / Dry Fruits ---
         milk: mkFood("Milk (ml)", "ml", 200, 62, 3.2, 4.8, 0, 3.3, 45, ["milk", "cow milk", "whole milk", "glass of milk"]),
         herbalife_60g_stack: {
           name: "Herbalife 60g Stack",
@@ -2397,8 +2398,6 @@
         dates: mkFood("Dates / Khajoor (single)", "unit", 2, 23, 0.2, 6.2, 0.7, 0, 0, ["date", "dates", "khajoor"]),
         peanuts: mkFood("Roasted Groundnuts / Peanuts (g)", "g", 30, 585, 24.0, 21.0, 8.0, 49.0, 15, ["roasted groundnuts", "groundnuts", "groundnut", "peanuts", "peanut"]),
         raisins: mkFood("Raisins / Kishmish (g)", "g", 20, 299, 3.1, 79.0, 3.7, 0.5, 11, ["raisins", "kishmish"]),
-
-        // --- Raw Veggies & Fruits ---
         carrot: mkFood("Carrots (g)", "g", 100, 41, 0.9, 9.6, 2.8, 0.2, 69, ["carrot", "carrots"]),
         cucumber: mkFood("Cucumber (g)", "g", 100, 15, 0.7, 3.6, 0.5, 0.1, 2, ["cucumber", "cucumbers", "kheera"]),
         tomato: mkFood("Raw Tomato (g)", "g", 100, 18, 0.9, 3.9, 1.2, 0.2, 5, ["raw tomato", "tomato", "tomatoes"]),
@@ -2411,8 +2410,6 @@
         pomegranate: mkFood("Pomegranate Seeds (g)", "g", 100, 83, 1.7, 18.7, 4.0, 1.2, 3, ["pomegranate", "anar"]),
         mango: mkFood("Mango (g)", "g", 150, 60, 0.8, 15.0, 1.6, 0.4, 1, ["mango", "mangoes"]),
         grapes: mkFood("Grapes (g)", "g", 100, 69, 0.7, 18.1, 0.9, 0.2, 2, ["grapes", "grape"]),
-
-        // --- Indian Snacks & Beverages ---
         samosa: mkFood("Vegetable Samosa", "unit", 1, 262, 4.0, 24.0, 2.0, 17.0, 420, ["samosa", "samosas"]),
         mirchi_bajji: mkFood("Mirchi Bajji / Pakora", "unit", 2, 110, 2.8, 12.0, 1.4, 5.8, 190, ["mirchi bajji", "bajji", "pakora", "pakoras"]),
         roasted_chana: mkFood("Roasted Chana (g)", "g", 40, 369, 20.0, 58.0, 14.0, 5.0, 30, ["roasted chana", "bhuna chana", "futana"]),
@@ -2423,7 +2420,6 @@
         coconut_water: mkFood("Coconut Water (ml)", "ml", 250, 19, 0.7, 3.7, 1.1, 0.2, 105, ["coconut water"])
       };
 
-      // ---- Dynamic Profile & Target Calculation ----
       let userProfile = null;
 
       function getUsername(user) {
@@ -2470,7 +2466,6 @@
         const fiber = Math.round(((kcal / 1000) * 14) * 10) / 10;
         const sodium = Math.round(1800 * goalPct);
 
-        // Age-group & sex-adjusted RDA scaling
         const isFemale = sex === "female";
         const isOlder = age >= 51;
         const baseMicros = {
@@ -2524,9 +2519,8 @@
         });
       }
 
-      // Baseline estimated micronutrient profiles for built-in foods (per kcal ratio)
       function getEstimatedMicrosForFood(foodKey, food) {
-        if (foodKey === "herbalife_60g_stack") return null; // handled separately
+        if (foodKey === "herbalife_60g_stack") return null;
         if (food.microsPerUnit && Object.values(food.microsPerUnit).some((v) => v > 0)) return food.microsPerUnit;
         const k = food.perUnit.kcal || 0;
         const p = food.perUnit.protein || 0;
@@ -2563,7 +2557,6 @@
         { foodKey: "whole_wheat_roti", qty: 2, meal: "dinner" }
       ];
 
-      // ---- Safe Local Date Utilities (fixes timezone shift bug) ----
       function formatDateLocal(dateObj) {
         const y = dateObj.getFullYear();
         const m = String(dateObj.getMonth() + 1).padStart(2, "0");
@@ -2961,7 +2954,6 @@
         return null;
       }
 
-      // Improved Natural-Language Parser supporting parentheses like "tomato curry (100g)"
       function parseNaturalLanguage(rawText, overrideMeal) {
         const foods = getAllFoods();
         const cleaned = rawText
@@ -2985,7 +2977,6 @@
             if (alias) aliasPairs.push({ foodKey, alias: String(alias).toLowerCase() });
           });
         });
-        // Longest aliases match first ("white cooked rice" before "rice", "tomato curry" before "tomato")
         aliasPairs.sort((a, b) => b.alias.length - a.alias.length);
 
         const results = [];
@@ -3285,7 +3276,6 @@
           cardsGrid.appendChild(card);
         });
 
-        // Micronutrients panel
         const microTotals = {};
         Object.keys(MICRO_TARGETS_90).forEach((k) => { microTotals[k] = 0; });
 
@@ -3608,7 +3598,6 @@
         });
       }
 
-      // ---- Navigation ----
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeView = btn.getAttribute("data-view");
@@ -3621,7 +3610,6 @@
         });
       });
 
-      // ---- Auth Listeners ----
       document.getElementById("togglePasswordBtn").addEventListener("click", () => {
         const passInput = document.getElementById("authPasswordInput");
         const eyeOpen = document.getElementById("eyeOpenIcon");
@@ -3733,7 +3721,6 @@
         showStatus("Synced current entries to your private cloud space.");
       });
 
-      // ---- Date Controls (local timezone-safe) ----
       document.getElementById("datePicker").addEventListener("change", (e) => {
         if (isValidISODate(e.target.value)) {
           state.selectedDate = e.target.value;
@@ -3769,7 +3756,6 @@
 
       document.getElementById("suggestBtn").addEventListener("click", suggestRemainingMeals);
 
-      // ---- Quick Text Parser ----
       document.getElementById("parseTextBtn").addEventListener("click", () => {
         const raw = document.getElementById("quickTextInput").value.trim();
         const mealMode = document.getElementById("parserMealSelect").value;
@@ -3815,7 +3801,6 @@
         showStatus(`Added ${addedCount} item(s) to ${state.selectedDate}.`);
       });
 
-      // ---- Manual Log Modal (searchable) ----
       document.getElementById("modalFoodSearch").addEventListener("input", (e) => {
         renderModalSearchResults(e.target.value);
       });
@@ -3844,7 +3829,6 @@
         showStatus(`Logged ${foods[selectedModalFoodKey].name} to ${MEAL_LABELS[meal]}.`);
       });
 
-      // ---- Custom Dish Modal ----
       document.getElementById("openCustomDishBtn").addEventListener("click", () => {
         document.getElementById("customDishModal").classList.add("open");
       });
@@ -3924,7 +3908,6 @@
         };
         saveState();
 
-        // Reset fields & close
         ["cdName", "cdAliases"].forEach((id) => { document.getElementById(id).value = ""; });
         ["cdKcal", "cdProtein", "cdCarbs", "cdFiber", "cdFat", "cdSodium"].forEach((id) => { document.getElementById(id).value = "0"; });
         Object.keys(MICRO_TARGETS_90).forEach((k) => {
@@ -3935,7 +3918,6 @@
         showStatus(`Saved custom dish "${name}" — now searchable and recognized in Quick Text Log.`);
       });
 
-      // ---- Backup, Restore & CSV ----
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -4013,7 +3995,6 @@
         showStatus("Exported CSV file.");
       });
 
-      // ---- Micros Expand Toggle ----
       document.getElementById("toggleMicrosBtn").addEventListener("click", () => {
         const panel = document.getElementById("microsPanel");
         const icon = document.getElementById("microsToggleIcon");
@@ -4047,7 +4028,6 @@
         renderDailyView();
       });
 
-      // ---- Mobile Side Drawer & Quick Log Sheet Helpers ----
       function openDrawer() {
         const d = document.getElementById("sideDrawer");
         const b = document.getElementById("drawerBackdrop");
@@ -4104,7 +4084,6 @@
         });
       });
 
-      // Keep desktop nav buttons synced with drawer active state
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const v = btn.getAttribute("data-view");
@@ -4196,7 +4175,6 @@
       wireDrawerClick("dropdownSyncBtn", "syncNowBtn");
       wireDrawerClick("dropdownSignOutBtn", "signOutBtn");
 
-      // ---- Profile Modal Wiring ----
       function openProfileModal() {
         if (userProfile) {
           document.getElementById("pfName").value = userProfile.displayName || "";
@@ -4244,7 +4222,6 @@
         showStatus(`Profile saved! Daily target updated to ${TARGETS_90.kcal.toLocaleString()} kcal.`);
       });
 
-      // ---- Auto-fill blank Custom Dish micronutrients ----
       const autoFillBtn = document.getElementById("autoFillCdMicrosBtn");
       if (autoFillBtn) {
         autoFillBtn.addEventListener("click", () => {
@@ -4282,8 +4259,6 @@
         });
       }
 
-      // ---- Mobile Bottom Sheet Tab Switcher ----
-      const tabQt = document.getElementById("tabQuickTextBtn");
       const tabSc = document.getElementById("tabSearchCatalogBtn");
       if (tabSc) {
         tabSc.addEventListener("click", () => {
@@ -4292,7 +4267,6 @@
         });
       }
 
-      // ---- Speech-to-Text (Web Speech API) for Food Logging ----
       const voiceBtn = document.getElementById("voiceInputBtn");
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (voiceBtn) {
